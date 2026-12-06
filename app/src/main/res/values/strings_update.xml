@@ -11,7 +11,7 @@
     <string name="up_download_fail">새 버전을 받지 못했어요. 잠시 뒤 다시 해 주세요</string>
     <string name="up_installing">설치하는 중이에요. JAI가 잠깐 닫혀요. 끝나면 알림으로 알려 드려요</string>
     <string name="up_ready">새 버전을 받았어요. 설치를 눌러 주세요</string>
-    <string name="up_install_fail">설치하지 못했어요. gimchi.app/download 에서 다시 받아 주세요</string>
+    <string name="up_install_fail">설치하지 못했어요. 잠시 뒤 다시 받아 주세요</string>
     <string name="up_row">업데이트 확인</string>
     <string name="up_now">지금 업데이트</string>
     <string name="up_auto">와이파이에서 자동 업데이트</string>
@@ -20,4 +20,5 @@
     <string name="up_need_perm">새 버전을 설치하려면 "이 출처 허용"을 켜 주세요. 켜고 돌아오면 이어서 설치해요</string>
     <string name="up_done">JAI가 %1$s 로 업데이트됐어요</string>
     <string name="up_done_tap">눌러서 열어요</string>
+    <string name="up_checking">업데이트를 확인하는 중이에요</string>
 </resources>

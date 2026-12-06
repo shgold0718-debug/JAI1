@@ -15,8 +15,9 @@ android {
         applicationId = "com.jai.app"   // JAI: 김치닷과 다른 앱으로 설치되게(같이 깔아도 서명 충돌 없음)
         minSdk = 26
         targetSdk = 36
-        versionCode = 43
-        versionName = "0.3.40j"   // JAI 커스텀 판
+        // JAI: 빌드가 올라갈 때마다 버전을 올려 자동 업데이트가 알아보게 한다(GitHub Actions 가 -Pjai.versionCode/-Pjai.versionName 으로 넘김)
+        versionCode = (project.findProperty("jai.versionCode") as String?)?.toIntOrNull() ?: 43
+        versionName = (project.findProperty("jai.versionName") as String?) ?: "0.3.40j"
         // 실제 폰(arm)만: WebRTC 네이티브 라이브러리 크기 줄이기
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         // 김치 공개 데이터 서버 서명 키(kimchi/data, 원본 _secrets/kimchi/data.env). 저장소에 넣지 않고 local.properties 의 kimchi.dataKey 에서
@@ -27,14 +28,20 @@ android {
     // Google Play 업로드 키(_secrets/apps/kimchi). 비밀번호는 키체인 kimchi-android-upload → tools/build-store.sh 가 환경변수로 넘김
     val uploadKs = file(System.getenv("KIMCHI_KEYSTORE") ?: "${System.getProperty("user.home")}/Documents/dev/_secrets/apps/kimchi/kimchi-upload.jks")
     val uploadPw = System.getenv("KIMCHI_KEYSTORE_PASSWORD")
+    // JAI 서명 키(저장소 안 tools/jai-signing.keystore). 모든 빌드를 같은 키로 서명해야 폰에서 업데이트가 덮어 설치된다
+    val jaiKs = rootProject.file("tools/jai-signing.keystore")
     signingConfigs {
+        create("jai") {
+            storeFile = jaiKs; storePassword = "jaijai0718"; keyAlias = "jai"; keyPassword = "jaijai0718"
+        }
         if (uploadPw != null && uploadKs.exists()) create("upload") {
             storeFile = uploadKs; storePassword = uploadPw; keyAlias = "kimchi"; keyPassword = uploadPw
         }
     }
     buildTypes {
-        debug { buildConfigField("boolean", "SELF_UPDATE", "false"); buildConfigField("boolean", "YT_DOWNLOAD", "true"); buildConfigField("boolean", "ACCESS_NOTICE", "false"); buildConfigField("boolean", "STORE", "false"); buildConfigField("boolean", "SMS_NEEDS_ASSISTANT", "false") }
-        release { isMinifyEnabled = false; buildConfigField("boolean", "SELF_UPDATE", "false"); buildConfigField("boolean", "ACCESS_NOTICE", "false"); buildConfigField("boolean", "YT_DOWNLOAD", if (storeBuild) "false" else "true"); buildConfigField("boolean", "STORE", "false"); buildConfigField("boolean", "SMS_NEEDS_ASSISTANT", "false") }
+        // JAI: 디버그판도 자기 업데이트를 쓴다(서명은 tools/jai-signing.keystore 로 고정)
+        debug { signingConfig = signingConfigs.getByName("jai"); buildConfigField("boolean", "SELF_UPDATE", "true"); buildConfigField("boolean", "YT_DOWNLOAD", "true"); buildConfigField("boolean", "ACCESS_NOTICE", "false"); buildConfigField("boolean", "STORE", "false"); buildConfigField("boolean", "SMS_NEEDS_ASSISTANT", "false") }
+        release { isMinifyEnabled = false; signingConfig = signingConfigs.getByName("jai"); buildConfigField("boolean", "SELF_UPDATE", "true"); buildConfigField("boolean", "ACCESS_NOTICE", "false"); buildConfigField("boolean", "YT_DOWNLOAD", if (storeBuild) "false" else "true"); buildConfigField("boolean", "STORE", "false"); buildConfigField("boolean", "SMS_NEEDS_ASSISTANT", "false") }
         // Google Play 스토어판(docs/store/PLAY-POLICY.md): 문자·마이크 대기·전화 대기·사진 전체 읽기·남의 유튜브 받기 뺌, 시험 통로 없음
         create("store") {
             initWith(getByName("release"))

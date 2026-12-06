@@ -17,6 +17,9 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.kekestudio.kimchi.Prefs.updateMetaUrl
+import com.kekestudio.kimchi.Prefs.updateRepo
+import com.kekestudio.kimchi.Prefs.updateToken
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
@@ -26,21 +29,23 @@ import java.util.concurrent.TimeUnit
 
 /**
  * 직접 설치판 자동 업데이트(2026-11-26 사용자 "앱 마켓 포기하고", "자동업데이트 기능 넣어"). 홈페이지에서 받은 판(BuildConfig.SELF_UPDATE)만 쓴다.
- * 흐름: gimchi.app/dl/meta.json 의 버전 코드가 지금보다 크면 → APK 를 받아(크기·SHA-256 확인) → 시스템 설치기(PackageInstaller)로 설치.
+ * 흐름: JAI 업데이트 채널(GitHub Releases 의 meta.json, 또는 설정에 적은 meta.json 주소)의 버전 코드가 지금보다 크면
+ *      → APK 를 받아(크기·SHA-256 확인) → 시스템 설치기(PackageInstaller)로 설치.
  * - 처음 한 번은 안드로이드가 "업데이트할까요?"를 묻는다(사용자가 설치를 눌러야 함). 그 뒤로는 JAI가 자기 설치 주체가 되어
  *   안드로이드 12 이상에서는 묻지 않고 조용히 바뀐다(USER_ACTION_NOT_REQUIRED). 서명이 다른 파일은 시스템이 거절한다.
  * - 6시간마다 확인하고, 자동으로 받는 것은 와이파이(무제한 망)일 때만. 데이터 망에서는 사용자가 "지금 업데이트"를 눌렀을 때만 받는다.
  * - 대화·기억·연결 정보는 그대로 남는다(같은 앱 위에 덮어 설치).
  */
 object SelfUpdate {
-    const val META = "https://gimchi.app/dl/meta.json"
-    const val APK = "https://gimchi.app/download/kimchidot.apk"
+    /** JAI 업데이트 채널: 이 저장소의 Releases. 저장소가 비공개면 설정의 업데이트 토큰(내용 읽기 권한)이 있어야 한다.
+     *  공개 저장소나 공개 meta.json 주소를 쓰면 토큰 없이도 된다. */
+    const val DEFAULT_REPO = "shgold0718-debug/JAI1"
     private const val ACTION = "com.kekestudio.kimchi.SELF_UPDATE_RESULT"
     private val http by lazy { OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build() }
     private fun sp(ctx: Context) = ctx.getSharedPreferences("kimchi_prefs", Context.MODE_PRIVATE)
     private val busy = java.util.concurrent.atomic.AtomicBoolean(false)
 
-    data class Info(val code: Int, val version: String, val size: Long, val sha256: String)
+    data class Info(val code: Int, val version: String, val size: Long, val sha256: String, val apk: String)
     /** 화면이 받는 진행(받는 중 %, 설치 중, 실패 글) */
     @Volatile var onState: ((String) -> Unit)? = null
     /** 설치 확인 창을 띄워야 할 때(앱이 앞에 있으면 화면이 바로 띄운다) */
@@ -59,11 +64,30 @@ object SelfUpdate {
         }
     }
 
+    /** 주소 하나를 읽어 글을 돌려준다(비공개 저장소면 토큰을 붙인다) */
+    private fun text(ctx: Context, url: String): String? = runCatching {
+        val b = Request.Builder().url(url).header("Cache-Control", "no-cache")
+        val t = ctx.updateToken
+        if (t.isNotEmpty()) b.header("Authorization", "Bearer $t")
+        http.newCall(b.build()).execute().use { r -> if (!r.isSuccessful) null else r.body?.string() }
+    }.getOrNull()
+
     /** 새 버전이 있으면 그 정보(없으면 null). 네트워크를 쓰므로 뒤 스레드에서 */
-    fun latest(): Info? {
-        val body = http.newCall(Request.Builder().url(META).header("Cache-Control", "no-cache").build()).execute().use { r -> if (!r.isSuccessful) return null; r.body?.string().orEmpty() }
-        val o = JSONObject(body)
-        return Info(o.optInt("code"), o.optString("version"), o.optLong("size"), o.optString("sha256")).takeIf { newer(it.code, BuildConfig.VERSION_CODE) && it.size > 0 && it.sha256.length == 64 }
+    fun latest(ctx: Context): Info? {
+        val body = run {
+            val direct = ctx.updateMetaUrl.trim()
+            if (direct.isNotEmpty()) text(ctx, direct)
+            else {
+                val repo = ctx.updateRepo.trim().ifBlank { DEFAULT_REPO }
+                val rel = text(ctx, "https://api.github.com/repos/$repo/releases/latest") ?: return null
+                val assets = JSONObject(rel).optJSONArray("assets") ?: return null
+                val meta = (0 until assets.length()).map { assets.getJSONObject(it) }.firstOrNull { it.optString("name") == "meta.json" } ?: return null
+                text(ctx, meta.optString("browser_download_url"))
+            }
+        } ?: return null
+        val o = runCatching { JSONObject(body) }.getOrNull() ?: return null
+        return Info(o.optInt("code"), o.optString("version"), o.optLong("size"), o.optString("sha256"), o.optString("apk"))
+            .takeIf { newer(it.code, BuildConfig.VERSION_CODE) && it.size > 0 && it.sha256.length == 64 && it.apk.isNotEmpty() }
     }
     internal fun newer(remote: Int, mine: Int) = remote > mine
 
@@ -74,14 +98,16 @@ object SelfUpdate {
         if (!enabled) return ""
         if (!busy.compareAndSet(false, true)) return ctx.tr(R.string.up_busy)
         try {
-            val info = runCatching { latest() }.getOrElse { return ctx.tr(R.string.up_check_fail) } ?: return ctx.tr(R.string.up_latest, BuildConfig.VERSION_NAME)
+            val info = runCatching { latest(ctx) }.getOrElse { return ctx.tr(R.string.up_check_fail) } ?: return ctx.tr(R.string.up_latest, BuildConfig.VERSION_NAME)
             sp(ctx).edit().putInt("self_update_seen", info.code).putString("self_update_seen_name", info.version).apply()
             if (!force && (!auto(ctx) || !unmetered(ctx))) { notifyAvailable(ctx, info); return ctx.tr(R.string.up_available, info.version) }
             val file = File(ctx.cacheDir, "update-${info.code}.apk")
             ctx.cacheDir.listFiles { f -> f.name.startsWith("update-") && f != file }?.forEach { it.delete() }
             if (!(file.exists() && file.length() == info.size && sha(file) == info.sha256)) {
                 onState?.invoke(ctx.tr(R.string.up_downloading, 0))
-                http.newCall(Request.Builder().url(APK + "?u=" + BuildConfig.VERSION_CODE).build()).execute().use { r ->   // u= 는 "앱이 스스로 받음" 표시(받기 횟수를 사람 받기와 나눠 센다)
+                val dl = Request.Builder().url(info.apk)
+                if (ctx.updateToken.isNotEmpty()) dl.header("Authorization", "Bearer ${ctx.updateToken}")
+                http.newCall(dl.build()).execute().use { r ->
                     if (!r.isSuccessful) return ctx.tr(R.string.up_download_fail)
                     val src = r.body?.byteStream() ?: return ctx.tr(R.string.up_download_fail)
                     file.outputStream().use { out ->
@@ -124,7 +150,7 @@ object SelfUpdate {
         }
         val id = pi.createSession(params)
         pi.openSession(id).use { s ->
-            s.openWrite("kimchidot.apk", 0, file.length()).use { out -> file.inputStream().use { it.copyTo(out, 1 shl 16) }; s.fsync(out) }
+            s.openWrite("jai.apk", 0, file.length()).use { out -> file.inputStream().use { it.copyTo(out, 1 shl 16) }; s.fsync(out) }
             val back = PendingIntent.getBroadcast(ctx, id, Intent(ACTION).setPackage(ctx.packageName).setClass(ctx, SelfUpdateReceiver::class.java),
                 PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0))
             s.commit(back.intentSender)
@@ -207,16 +233,8 @@ class SelfUpdatedReceiver : BroadcastReceiver() {
                 .setContentTitle(ctx.tr(R.string.up_done, BuildConfig.VERSION_NAME)).setContentText(ctx.tr(R.string.up_done_tap)).setContentIntent(open).setAutoCancel(true).build())
         }
         SelfUpdate.schedule(ctx)
-        // 자동 업데이트로 바뀐 것이면 완료 횟수에 더한다(버전 숫자만 보낸다. 손으로 다시 설치한 것은 세지 않는다)
+        // 자동 업데이트로 바뀐 표시만 지운다(원본 gimchi.app 으로 통계를 보내지 않는다)
         val sp = ctx.getSharedPreferences("kimchi_prefs", Context.MODE_PRIVATE)
-        if (sp.getInt("self_update_installing", 0) == BuildConfig.VERSION_CODE) {
-            sp.edit().remove("self_update_installing").apply()
-            val pending = goAsync()
-            Thread {
-                runCatching { OkHttpClient.Builder().callTimeout(15, TimeUnit.SECONDS).build().newCall(Request.Builder().url("https://gimchi.app/dl/done?to=" + BuildConfig.VERSION_NAME)
-                    .post(okhttp3.RequestBody.create(null, ByteArray(0))).build()).execute().close() }
-                runCatching { pending.finish() }
-            }.start()
-        }
+        if (sp.getInt("self_update_installing", 0) == BuildConfig.VERSION_CODE) sp.edit().remove("self_update_installing").apply()
     }
 }

@@ -6,6 +6,12 @@
     <string name="s_name_hint">주인님</string>
     <string name="s_agent_name">비서 이름</string>
     <string name="s_default_agent">장씨</string>
+    <!-- 자동 업데이트(JAI) -->
+    <string name="s_up_title">🔄 자동 업데이트</string>
+    <string name="s_up_repo_hint">GitHub 저장소 (owner/name)</string>
+    <string name="s_up_note">새 버전은 이 저장소의 Releases 에서 받아요. 저장소가 비공개면 아래에 내용 읽기 토큰을 넣어 주세요(토큰은 이 폰 금고에만 저장돼요).</string>
+    <string name="s_up_token_hint">업데이트 토큰 (비공개 저장소일 때만)</string>
+    <string name="s_up_check">지금 업데이트 확인</string>
     <string name="s_briefing">☀️ 아침 브리핑 (날씨·일정·할 일)</string>
     <string name="s_wake" formatted="false">🎤 “장씨야” 부르면 듣기 (앱이 앞에 없어도 · 화면 켜져 있을 때만 · 배터리 15% 아래면 쉼)</string>
     <string name="s_call_listen">📞 장씨가 뒤에 있어도 친구 전화 받기 (알림이 조용히 떠 있음)</string>

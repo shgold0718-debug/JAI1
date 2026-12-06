@@ -27,6 +27,11 @@ object Prefs {
         get() = sp(this).getInt("auto_pay_limit", 30000)
         set(v) { sp(this).edit().putInt("auto_pay_limit", v).apply() }
 
+    /** 자동 업데이트 채널: GitHub 저장소(owner/name) · 직접 meta.json 주소(비우면 Releases 를 본다) · 토큰(비공개 저장소면 필요, 금고에 보관) */
+    var Context.updateRepo: String get() = s("update_repo", "shgold0718-debug/JAI1"); set(v) = put("update_repo", v)
+    var Context.updateMetaUrl: String get() = s("update_meta_url"); set(v) = put("update_meta_url", v)
+    var Context.updateToken: String get() = secret("update_token"); set(v) = setSecret("update_token", v)
+
     /** 외부 크롬(Playwright MCP) 주소 · 열쇠(금고에 보관) */
     var Context.mcpUrl: String get() = s("mcp_url"); set(v) = put("mcp_url", v)
     var Context.mcpToken: String get() = secret("mcp_token"); set(v) = setSecret("mcp_token", v)

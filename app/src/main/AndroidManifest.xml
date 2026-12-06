@@ -24,6 +24,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- JAI 자동 업데이트(SelfUpdate.kt): 새 APK 를 스스로 받아 설치한다(안드로이드 12+ 는 두 번째부터 묻지 않음) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- 통화 기록(놓친 전화 챙기기), 정확한 위치·앱을 닫아도 도착 알기, 늦지 않게(배터리 절약 예외·정확한 알람) — 스토어판에서는 뺀다 -->
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -94,6 +97,11 @@
             <!-- 어느 앱에서든 글자를 길게 눌러 고르면 뜨는 메뉴에 "김치닷" -->
             <intent-filter><action android:name="android.intent.action.PROCESS_TEXT" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="text/plain" /></intent-filter>
         </activity>
+        <!-- 자동 업데이트 결과 받기·버전이 바뀐 뒤 알림(SelfUpdate.kt) -->
+        <receiver android:name=".SelfUpdateReceiver" android:exported="false" />
+        <receiver android:name=".SelfUpdatedReceiver" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
+        </receiver>
         <activity android:name=".MenuActivity" android:exported="false" />
         <activity android:name=".MiniAppsActivity" android:exported="false" />
         <activity android:name=".MiniAppActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode" />

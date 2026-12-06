@@ -24,6 +24,8 @@ import com.kekestudio.kimchi.Prefs.mcpToken
 import com.kekestudio.kimchi.Prefs.agentName
 import com.kekestudio.kimchi.Prefs.briefingOn
 import com.kekestudio.kimchi.Prefs.briefingHour
+import com.kekestudio.kimchi.Prefs.updateRepo
+import com.kekestudio.kimchi.Prefs.updateToken
 import com.kekestudio.kimchi.Ui.MATCH
 import com.kekestudio.kimchi.Ui.WRAP
 import com.kekestudio.kimchi.Ui.c
@@ -131,6 +133,22 @@ class SettingsActivity : AppCompatActivity() {
         box.addView(text("AI", 14f, c(R.color.sub), true), gap().apply { topMargin = dp(24) })
         box.addView(pill(tr(R.string.s_ai_open), c(R.color.card), c(R.color.ink)) { startActivity(android.content.Intent(this, AiModelActivity::class.java)) }, gap())
 
+        // 🔄 자동 업데이트(JAI): GitHub Releases 를 본다. 저장소가 비공개면 내용 읽기 토큰이 필요하다
+        var upRepoField: EditText? = null; var upTokField: EditText? = null
+        if (SelfUpdate.enabled) {
+            box.addView(text(tr(R.string.s_up_title), 14f, c(R.color.sub), true), gap().apply { topMargin = dp(24) })
+            upRepoField = field(tr(R.string.s_up_repo_hint), updateRepo); box.addView(upRepoField, gap())
+            upTokField = field(tr(R.string.s_up_token_hint), updateToken, secret = true); box.addView(upTokField, gap())
+            box.addView(text(tr(R.string.s_up_note), 13f, c(R.color.sub)), gap())
+            box.addView(pill(tr(R.string.s_up_check), c(R.color.card), c(R.color.ink)) {
+                Toast.makeText(this, tr(R.string.up_checking), Toast.LENGTH_SHORT).show()
+                Thread {
+                    val r = SelfUpdate.run(applicationContext, force = true)
+                    runOnUiThread { if (r.isNotEmpty()) Toast.makeText(this, r, Toast.LENGTH_LONG).show() }
+                }.start()
+            }, gap())
+        }
+
         if (!BuildConfig.STORE) box.addView(pill("기본 전화 앱 · 번호 입력", c(R.color.card), c(R.color.ink)) {
             startActivity(android.content.Intent().setClassName(this, "com.kekestudio.kimchi.DialActivity"))
         }, gap())
@@ -170,6 +188,8 @@ class SettingsActivity : AppCompatActivity() {
             userName = name.text.toString().trim()
             agentName = bot.text.toString().trim().ifEmpty { tr(R.string.s_default_agent) }
             briefingOn = brief.isChecked; briefingHour = 5 + hour.selectedItemPosition
+            upRepoField?.text?.toString()?.trim()?.let { updateRepo = it }
+            upTokField?.text?.toString()?.trim()?.let { updateToken = it }
             BriefingWorker.schedule(this)
             ttsStyle = styles[style.selectedItemPosition]; ttsVoice = ""
             appLock = false

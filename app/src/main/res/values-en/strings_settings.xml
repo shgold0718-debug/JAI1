@@ -6,6 +6,11 @@
     <string name="s_name_hint">e.g. Alex</string>
     <string name="s_agent_name">Assistant name</string>
     <string name="s_default_agent">장씨</string>
+    <string name="s_up_title">🔄 Auto update</string>
+    <string name="s_up_repo_hint">GitHub repo (owner/name)</string>
+    <string name="s_up_note">New versions come from the Releases of this repo. If it is private, enter a read-only token below (the token stays only in the vault on this phone).</string>
+    <string name="s_up_token_hint">Update token (private repo only)</string>
+    <string name="s_up_check">Check for updates now</string>
     <string name="s_briefing">☀️ Morning briefing (weather · schedule · to-dos)</string>
     <string name="s_wake" formatted="false">🎤 Listen for “Hey Kimchi” (even in the background · screen on only · pauses below 15% battery)</string>
     <string name="s_call_listen">📞 Get friend calls in the background (shows a quiet notification)</string>
