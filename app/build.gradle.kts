@@ -12,11 +12,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.kekestudio.kimchi"
+        applicationId = "com.jai.app"   // JAI: 김치닷과 다른 앱으로 설치되게(같이 깔아도 서명 충돌 없음)
         minSdk = 26
         targetSdk = 36
         versionCode = 43
-        versionName = "0.3.40"
+        versionName = "0.3.40j"   // JAI 커스텀 판
         // 실제 폰(arm)만: WebRTC 네이티브 라이브러리 크기 줄이기
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         // 김치 공개 데이터 서버 서명 키(kimchi/data, 원본 _secrets/kimchi/data.env). 저장소에 넣지 않고 local.properties 의 kimchi.dataKey 에서

@@ -104,7 +104,7 @@ class DoListActivity : AppCompatActivity() {
 
     private fun recentRequests() {
         val recent = Store(this).messages().asReversed().asSequence()
-            .filter { it.role == "user" && it.steps.startsWith("김치닷의 제안 · ") }
+            .filter { it.role == "user" && it.steps.startsWith("JAI의 제안 · ") }
             .distinctBy { it.text }.take(3).toList()
         if (recent.isEmpty()) return
         box.addView(text(getString(R.string.l_dl_recent), 15f, c(R.color.sub), true),
@@ -208,7 +208,7 @@ class DoListActivity : AppCompatActivity() {
             .setNegativeButton(getString(R.string.m_cancel), null).show()
     }
 
-    /** 내 스킬: 김치닷이 해낸 일을 굳힌 것. 맨 위에 카드로(점수 높은 순). 없으면 아무것도 그리지 않는다 */
+    /** 내 스킬: JAI가 해낸 일을 굳힌 것. 맨 위에 카드로(점수 높은 순). 없으면 아무것도 그리지 않는다 */
     private fun mySkills() {
         val l = com.kekestudio.kimchi.friends.Skills.rank(com.kekestudio.kimchi.friends.Skills.all(this))
         if (l.isEmpty()) return

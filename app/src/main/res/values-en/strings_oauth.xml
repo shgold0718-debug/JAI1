@@ -2,10 +2,10 @@
 <resources>
     <string name="oauth_wait_ch">ChatGPT sign-in</string>
     <string name="oauth_wait_title">Waiting for ChatGPT sign-in</string>
-    <string name="oauth_wait_text">Finish signing in in the browser and you will return to Kimchi Dot</string>
+    <string name="oauth_wait_text">Finish signing in in the browser and you will return to JAI</string>
     <string name="oauth_err_net">Could not connect to the internet. Check your connection and tap again</string>
     <string name="oauth_err_timeout">Sign-in was not finished within 10 minutes. Tap connect again</string>
     <string name="work_keep_ch">Keep working</string>
-    <string name="work_keep_title">Kimchi Dot is working</string>
+    <string name="work_keep_title">JAI is working</string>
     <string name="work_keep_text">It keeps going while you use other apps and tells you when it is done</string>
 </resources>

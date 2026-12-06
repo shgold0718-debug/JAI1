@@ -210,7 +210,7 @@
     <string name="m_tab_chat">チャット</string>
     <string name="m_tab_dolist">おまかせ</string>
     <string name="m_tab_archive">保管庫</string>
-    <string name="m_tab_my">マイ Kimchi Dot</string>
+    <string name="m_tab_my">マイ JAI</string>
     <string name="m_top_friends">友だち</string>
     <string name="m_dr_chat">チャット</string>
     <string name="m_ar_make">作成</string>
@@ -224,7 +224,7 @@
     <string name="m_my_ai_sub">使用中のAI：%1$s</string>
     <string name="m_my_safe">私の情報はこのスマホの中だけ</string>
     <string name="m_my_safe_sub">キーとログイン情報はスマホの金庫だけに置き、私たちのサーバーには送りません</string>
-    <string name="m_my_safe_long">AIキーとサイトのログイン情報は、このスマホの暗号化金庫だけに保存されます。Kimchi Dotがパスワードや認証番号を代わりに入力することはなく、支払い・送信・確定は必ずご自身でタップします。</string>
+    <string name="m_my_safe_long">AIキーとサイトのログイン情報は、このスマホの暗号化金庫だけに保存されます。JAIがパスワードや認証番号を代わりに入力することはなく、支払い・送信・確定は必ずご自身でタップします。</string>
     <string name="m_my_conn">接続中のアプリとサービス</string>
     <string name="m_my_count">%1$d</string>
     <string name="m_my_scope">友だちのKimchiに見せる範囲</string>
@@ -235,12 +235,12 @@
     <string name="m_my_all">すべての設定</string>
     <string name="m_my_help_t">サポート</string>
     <string name="m_my_help">ヘルプ</string>
-    <string name="m_my_help_ask">Kimchi Dotでできることを教えて</string>
+    <string name="m_my_help_ask">JAIでできることを教えて</string>
     <string name="m_my_report">問題を報告</string>
     <string name="m_my_feedback">意見を送る</string>
     <string name="m_my_terms">利用規約とプライバシーポリシー</string>
     <string name="m_my_sources">政府・公共情報の出典</string>
-    <string name="m_my_sources_note">Kimchi Dot は政府機関ではなく、政府を代表しません</string>
+    <string name="m_my_sources_note">JAI は政府機関ではなく、政府を代表しません</string>
     <string name="m_my_ver">アプリのバージョン %1$s</string>
     <string name="m_cd_mic">話す</string>
     <string name="m_cd_send">送信</string>

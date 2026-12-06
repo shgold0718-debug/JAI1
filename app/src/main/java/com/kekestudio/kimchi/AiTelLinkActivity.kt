@@ -85,7 +85,7 @@ return JSON.stringify(Array.from(new Set(out)).slice(0,120))})()"""
                 AiTel.setApiKey(this, k); AiTel.setAccountId(this, a)
                 val nums = runCatching { AiTel.numbers(this) }.getOrDefault(emptyList()); val ags = runCatching { AiTel.agents(this) }.getOrDefault(emptyList())
                 if (nums.isNotEmpty()) AiTel.setFromNumber(this, nums[0]); if (ags.isNotEmpty()) AiTel.setAgentId(this, ags[0].first)
-                val made = if (ags.isEmpty()) runCatching { AiTel.createAgent(this, "김치닷") }.getOrDefault("") else ""
+                val made = if (ags.isEmpty()) runCatching { AiTel.createAgent(this, "JAI") }.getOrDefault("") else ""
                 runOnUiThread {
                     Toast.makeText(this, "연결됐어요 · 내 번호 ${nums.firstOrNull() ?: "없음"}" + if (ags.isEmpty()) (if (made.isNotEmpty()) " · 에이전트도 만들었어요" else " · 에이전트를 만들지 못했어요") else "", Toast.LENGTH_LONG).show()
                     finish()

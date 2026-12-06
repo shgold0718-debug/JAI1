@@ -14,7 +14,7 @@ import androidx.work.WorkerParameters
 import com.kekestudio.kimchi.phone.Attachments
 
 /**
- * 공유해서 맡기기: 다른 앱에서 링크·글·캡처를 김치닷에 공유하면, 앱 전체를 열지 않고 카드 한 장이 뜬다.
+ * 공유해서 맡기기: 다른 앱에서 링크·글·캡처를 JAI에 공유하면, 앱 전체를 열지 않고 카드 한 장이 뜬다.
  * 종류는 AI 를 기다리지 않고 폰 안 규칙(주소의 사이트 이름, 그림인지 글인지)으로 먼저 가린다.
  * 기획: docs/US-ASSISTANTS-PLAN-2026-11-14.md 3장. 첫 버전은 상품·영상·기사·예매·배송·캡처(일정·예약)·그 밖.
  */
@@ -153,12 +153,12 @@ object Share {
         }
     }
 
-    /** 공유로 받아도 되는 주소인가: content:// 이고 김치닷 자신의 저장소(자기 패키지 이름으로 시작하는 authority)가 아닐 것 */
+    /** 공유로 받아도 되는 주소인가: content:// 이고 JAI 자신의 저장소(자기 패키지 이름으로 시작하는 authority)가 아닐 것 */
     internal fun sharable(u: android.net.Uri, pkg: String) = sharable(u.scheme, u.authority, pkg)
     internal fun sharable(scheme: String?, authority: String?, pkg: String): Boolean {
         if (!"content".equals(scheme, ignoreCase = true)) return false
         val a = authority.orEmpty().substringAfter('@').lowercase(); val me = pkg.lowercase()
-        // 직접 설치판(.one)과 스토어판은 패키지 이름이 한쪽이 다른 쪽으로 시작한다 → 둘 다 김치닷으로 본다
+        // 직접 설치판(.one)과 스토어판은 패키지 이름이 한쪽이 다른 쪽으로 시작한다 → 둘 다 JAI로 본다
         val base = me.removeSuffix(".one")
         return a.isNotEmpty() && a != base && !a.startsWith("$base.")
     }
@@ -173,8 +173,8 @@ object Share {
         val dir = java.io.File(ctx.cacheDir, "share").apply { mkdirs() }
         val out = uris.take(5).mapNotNull { u ->
             runCatching {
-                // 다른 앱이 김치닷 내부 파일(쿠키·대화 기록) 경로를 "그림"이라며 넘겨 빼 가지 못하게(2026-11-27 보안 점검):
-                // 공유로는 content:// 만 받고, 김치닷 자신의 주소는 받지 않으며, 실제로 그림으로 풀리는 것만 남긴다
+                // 다른 앱이 JAI 내부 파일(쿠키·대화 기록) 경로를 "그림"이라며 넘겨 빼 가지 못하게(2026-11-27 보안 점검):
+                // 공유로는 content:// 만 받고, JAI 자신의 주소는 받지 않으며, 실제로 그림으로 풀리는 것만 남긴다
                 if (!sharable(u, ctx.packageName)) return@runCatching null
                 val f = java.io.File(dir, "s${System.currentTimeMillis()}_${u.hashCode()}.jpg")
                 ctx.contentResolver.openInputStream(u)!!.use { i -> f.outputStream().use { o -> copyCapped(i, o) } }
@@ -195,7 +195,7 @@ class ShareWorker(ctx: Context, p: WorkerParameters) : CoroutineWorker(ctx, p) {
         val reply = runCatching { Share.runOnce(ctx, ask) }.getOrNull()
         val say = reply?.say.orEmpty()
         val ok = reply != null && say.isNotBlank() && !say.contains("연결이 잠깐 끊겼") && !say.startsWith("그만했어요")
-        Share.notify(ctx, "김치닷 · " + Share.word(label, ok), say.ifBlank { "다시 맡겨 주세요" })
+        Share.notify(ctx, "JAI · " + Share.word(label, ok), say.ifBlank { "다시 맡겨 주세요" })
         return Result.success()
     }
 }

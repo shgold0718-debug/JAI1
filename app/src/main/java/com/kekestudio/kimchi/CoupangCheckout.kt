@@ -34,7 +34,7 @@ internal object CoupangCheckout {
         if (order == null || view !== order.view || url != order.url || view.url != url ||
             message != "kimchi-order:" + order.token + ":" + order.amount) { result?.cancel(); return true }
         val price = "%,d원".format(order.amount.toLong())
-        AlertDialog.Builder(view.context).setTitle("김치닷 구매 확인")
+        AlertDialog.Builder(view.context).setTitle("JAI 구매 확인")
             .setMessage(order.title + " · 한 묶음\n배송비 포함 최종 금액 " + price)
             .setPositiveButton("$price 구매하기") { _, _ -> if (pending === order && view.url == order.url) { acceptedToken = order.token; pending = null; result?.confirm() } else result?.cancel() }
             .setNegativeButton("취소") { _, _ -> pending = null; result?.cancel() }

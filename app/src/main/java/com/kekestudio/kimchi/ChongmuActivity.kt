@@ -118,7 +118,7 @@ class ChongmuActivity : AppCompatActivity() {
 
     /**
      * 3D 사무실: 큰 방 그림(외부 생성 모델, 원본 docs/art/chongmu)을 옆으로 넘겨 본다. 가운데 방은 크게 정면으로, 양옆 방은 작게 돌아선 모습(원근)으로 보인다.
-     * 방은 천천히 떠 있고 아래에 그림자가 깔리며, 누르는 동안 손가락 쪽으로 기울어진다. 일하는 중이면 김치닷 얼굴이 지휘실에서 뛴다.
+     * 방은 천천히 떠 있고 아래에 그림자가 깔리며, 누르는 동안 손가락 쪽으로 기울어진다. 일하는 중이면 JAI 얼굴이 지휘실에서 뛴다.
      */
     private fun map(list: List<Room>, working: Boolean) {
         floats.forEach { it.cancel() }; floats.clear(); rooms = list; onTilt = null

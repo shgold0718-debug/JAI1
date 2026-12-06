@@ -116,7 +116,7 @@ object Browser {
         val checkoutGuard = w.context.assets.open("booking/checkout.js").bufferedReader().use { it.readText() }
         val earlyGuard = androidx.webkit.WebViewFeature.isFeatureSupported(androidx.webkit.WebViewFeature.DOCUMENT_START_SCRIPT)
         if (earlyGuard) androidx.webkit.WebViewCompat.addDocumentStartJavaScript(w, checkoutGuard, setOf("*"))
-        // 아이디·비밀번호는 폰 자동완성(구글 비밀번호 관리자)이 채우게 둔다 — 삼성 패스는 권하거나 쓰지 않는다(사용자 지시)(2026-11-16, 김치닷은 비밀번호를 보관·읽지 않음)
+        // 아이디·비밀번호는 폰 자동완성(구글 비밀번호 관리자)이 채우게 둔다 — 삼성 패스는 권하거나 쓰지 않는다(사용자 지시)(2026-11-16, JAI는 비밀번호를 보관·읽지 않음)
         if (android.os.Build.VERSION.SDK_INT >= 26) w.importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_YES
         w.settings.userAgentString = w.settings.userAgentString.replace("; wv", "").replace(Regex("Version/[0-9.]+ "), "")
         CookieManager.getInstance().setAcceptCookie(true)

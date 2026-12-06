@@ -9,7 +9,7 @@
     <string name="up_tap">Tap to update. Your records stay</string>
     <string name="up_downloading">Downloading the new version %1$d%%</string>
     <string name="up_download_fail">Could not download the new version. Please try again later</string>
-    <string name="up_installing">Installing. Kimchi Dot will close briefly. You will get a notification when it is done</string>
+    <string name="up_installing">Installing. JAI will close briefly. You will get a notification when it is done</string>
     <string name="up_ready">The new version is downloaded. Tap Install</string>
     <string name="up_install_fail">Could not install. Please download again at gimchi.app/download</string>
     <string name="up_row">Check for updates</string>
@@ -18,6 +18,6 @@
     <string name="up_auto_sub">New versions are downloaded and installed for you. The first time you need to tap Install</string>
     <string name="up_later">Later</string>
     <string name="up_need_perm">To install the new version, turn on "Allow from this source". Come back and the install continues</string>
-    <string name="up_done">Kimchi Dot was updated to %1$s</string>
+    <string name="up_done">JAI was updated to %1$s</string>
     <string name="up_done_tap">Tap to open</string>
 </resources>

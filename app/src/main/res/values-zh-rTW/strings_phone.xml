@@ -201,7 +201,7 @@
     <string name="p_yt_v">⬇️ 影片 %1$s</string>
     <string name="p_yt_a">⬇️ 音訊 %1$s</string>
     <string name="p_pick_cancelled">沒有選擇任何內容，未加入附件（已取消）</string>
-    <string name="p_pick_no_screen">Kimchi Dot 不在前景，無法開啟選擇視窗。請保持應用程式開啟後再試一次。</string>
+    <string name="p_pick_no_screen">JAI 不在前景，無法開啟選擇視窗。請保持應用程式開啟後再試一次。</string>
     <string name="p_pick_unreadable">無法讀取所選檔案，未能加入附件。請重新選擇其他檔案。</string>
     <string name="p_att_clear_n">🧹 清空全部 %1$d 個附件</string>
 </resources>

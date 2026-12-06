@@ -122,7 +122,7 @@ object ToolRegistry {
         com.kekestudio.kimchi.tools.ledger.EventLedgerTool(),
         com.kekestudio.kimchi.tools.bills.BillsSubsTool(),
         com.kekestudio.kimchi.tools.trash.TrashDayTool(),
-        // 외국인 생활(체류·외국인등록·출입국·1345): 2026-11-15 사용자 지시로 김치닷에 다시 넣음(한국에 사는 중국인 사용자)
+        // 외국인 생활(체류·외국인등록·출입국·1345): 2026-11-15 사용자 지시로 JAI에 다시 넣음(한국에 사는 중국인 사용자)
         com.kekestudio.kimchi.tools.foreign.ForeignLifeTool(),
         com.kekestudio.kimchi.tools.realestate.RealEstateTool(),
         com.kekestudio.kimchi.tools.train.TrainOpenTool(),
@@ -179,7 +179,7 @@ object ToolRegistry {
         (com.kekestudio.kimchi.Perms.forTool(env.ctx, name)?.takeUnless { name == "photo_look" && a.optString("source", "attached").ifBlank { "attached" } == "attached" }?.let { (p, why) ->
             if (p.contains(android.Manifest.permission.READ_SMS) && !com.kekestudio.kimchi.Sms.allowed(env.ctx)) {
                 com.kekestudio.kimchi.Perms.assistAsker?.invoke()
-                "문자 기능은 김치닷을 이 폰의 기본 디지털 어시스턴트 앱으로 지정해야 쓸 수 있음. 지정 안내 창을 띄웠음. 사용자에게 지정한 뒤 다시 부탁해 달라고 짧게 알릴 것"
+                "문자 기능은 JAI를 이 폰의 기본 디지털 어시스턴트 앱으로 지정해야 쓸 수 있음. 지정 안내 창을 띄웠음. 사용자에게 지정한 뒤 다시 부탁해 달라고 짧게 알릴 것"
             } else if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper() && !com.kekestudio.kimchi.Perms.ensure(env.ctx, p, why))
                 "권한이 없어 못 함: $why 권한을 허용해야 함(설정 → 애플리케이션 → 김치 → 권한). 사용자에게 짧게 알릴 것" else null
         } ?: byName[name]?.run(env, a) ?: "모르는 도구").also {

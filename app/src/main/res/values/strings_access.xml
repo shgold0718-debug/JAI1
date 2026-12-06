@@ -19,5 +19,5 @@
     <string name="ac_cam_s">사진으로 물어보기</string>
     <string name="ac_notif">알림</string>
     <string name="ac_notif_s">알림 보내기</string>
-    <string name="ac_foot">선택 권한은 쓸 때 물어봐요. 허용하지 않아도 김치닷을 쓸 수 있어요.</string>
+    <string name="ac_foot">선택 권한은 쓸 때 물어봐요. 허용하지 않아도 JAI를 쓸 수 있어요.</string>
 </resources>

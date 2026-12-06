@@ -17,7 +17,7 @@ import com.kekestudio.kimchi.Ui.lp
 import com.kekestudio.kimchi.Ui.round
 import com.kekestudio.kimchi.Ui.text
 
-/** 보관함: 김치닷이 만든 문서(보고서)와 그림(갤러리 Pictures/Kimchi). [만들기]는 대화로 */
+/** 보관함: JAI가 만든 문서(보고서)와 그림(갤러리 Pictures/Kimchi). [만들기]는 대화로 */
 class ArchiveActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_MESSAGE_TIME = "archive_message_time"
@@ -122,7 +122,7 @@ class ArchiveActivity : AppCompatActivity() {
                 .mapNotNull { m -> searchLine(m, query)?.let { m to it } }
             val labels = found.map { (m, line) ->
                 val date = java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT).format(java.util.Date(m.ts))
-                "$date · ${if (m.role == "user") "나" else "김치닷"}\n$line"
+                "$date · ${if (m.role == "user") "나" else "JAI"}\n$line"
             }
             results.adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_list_item_1,
                 if (labels.isEmpty()) listOf(getString(R.string.history_empty)) else labels)

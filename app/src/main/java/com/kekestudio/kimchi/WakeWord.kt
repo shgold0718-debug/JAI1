@@ -25,9 +25,9 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.core.app.NotificationCompat
 
-/** "김치야" 알아듣기(순수 로직) */
+/** "장씨야"·"김치야" 알아듣기(순수 로직) */
 object WakeWord {
-    private val CALL = Regex("(?:^|\\s)(?:김\\s?치|킴\\s?치|김\\s?취)\\s?(?:야|아|여|요|양)(?=$|[\\s,.!?~])")
+    private val CALL = Regex("(?:^|\\s)(?:장\\s?씨|김\\s?치|킴\\s?치|김\\s?취)\\s?(?:야|아|여|요|양)(?=$|[\\s,.!?~])")
 
     /** 호출어가 있으면 그 뒤 말(없으면 "")을, 없으면 null */
     /** 다른 언어 호출어: "Hey Kimchi"·"Kimchi,"·"キムチ"·"泡菜"(앱 언어가 영어·일어·중국어일 때 인식기가 내는 말, 말 맨 앞일 때만: "I like kimchi" 는 아님) */

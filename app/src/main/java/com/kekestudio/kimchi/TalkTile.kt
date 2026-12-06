@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Build
 import android.service.quicksettings.TileService
 
-/** 빠른 설정(위에서 내리는 창)의 "김치닷" 칸: 누르면 바로 말로 맡기기가 열린다 */
+/** 빠른 설정(위에서 내리는 창)의 "JAI" 칸: 누르면 바로 말로 맡기기가 열린다 */
 class TalkTile : TileService() {
     override fun onClick() {
         val i = Trusted.main(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra("open", "talk")

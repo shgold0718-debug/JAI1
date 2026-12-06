@@ -2,7 +2,7 @@
 <!-- PC 웹 화면(gimchi.app/pc) 연결 -->
 <resources>
     <string name="pc_title">PCで使う</string>
-    <string name="pc_lead">PCのブラウザで gimchi.app/pc を開き、画面のQRを読み取ってください。PCから送った頼みごとを、このスマホの Kimchi Dot が行います。</string>
+    <string name="pc_lead">PCのブラウザで gimchi.app/pc を開き、画面のQRを読み取ってください。PCから送った頼みごとを、このスマホの JAI が行います。</string>
     <string name="pc_scan">QRを読み取る</string>
     <string name="pc_scan_hint">PC画面のQRを画面の中央に合わせてください</string>
     <string name="pc_none">接続したPCはありません</string>
@@ -11,22 +11,22 @@
     <string name="pc_unlink">切る</string>
     <string name="pc_unlink_ask">%1$s の接続を切りますか？</string>
     <string name="pc_confirm_title">このPCを接続しますか？</string>
-    <string name="pc_confirm_msg">接続すると、そのPCから送った頼みごとをこのスマホの Kimchi Dot が実行します。いま自分が見ているPC画面のQRのときだけ接続してください。\n\nSMS・電話・決済はPCからは送れず、このスマホで押したときだけ送られます。</string>
+    <string name="pc_confirm_msg">接続すると、そのPCから送った頼みごとをこのスマホの JAI が実行します。いま自分が見ているPC画面のQRのときだけ接続してください。\n\nSMS・電話・決済はPCからは送れず、このスマホで押したときだけ送られます。</string>
     <string name="pc_connect">接続</string>
     <string name="pc_cancel">キャンセル</string>
     <string name="pc_linking">接続中…</string>
     <string name="pc_linked">接続しました。PC画面の確認番号が %1$s か確認してください。</string>
-    <string name="pc_bad_qr">Kimchi Dot のPC画面のQRではありません</string>
+    <string name="pc_bad_qr">JAI のPC画面のQRではありません</string>
     <string name="pc_need_camera">QRを読み取るにはカメラの権限が必要です</string>
     <string name="pc_fail">接続できませんでした: %1$s</string>
     <string name="pc_err_key">PCを確認できませんでした。QRを作り直してもう一度読み取ってください。</string>
     <string name="pc_err_old">送ってから時間が経った頼みごとなので実行しませんでした。もう一度送ってください。</string>
-    <string name="pc_err_start">スマホですぐに始められませんでした。スマホの Kimchi Dot 画面を確認してください。</string>
-    <string name="pc_err_run">頼みごとを終えられませんでした。スマホの Kimchi Dot を開いて確認してください。</string>
-    <string name="pc_note">会話の内容はこのスマホとPCだけで読めます。スマホで Kimchi Dot が開いているとすぐに実行されます。</string>
+    <string name="pc_err_start">スマホですぐに始められませんでした。スマホの JAI 画面を確認してください。</string>
+    <string name="pc_err_run">頼みごとを終えられませんでした。スマホの JAI を開いて確認してください。</string>
+    <string name="pc_note">会話の内容はこのスマホとPCだけで読めます。スマホで JAI が開いているとすぐに実行されます。</string>
     <string name="pc_close">閉じる</string>
     <string name="pc_link_block_title">リンクでは接続しません</string>
-    <string name="pc_link_block_msg">安全のため、PC との接続は自分の PC 画面の QR を Kimchi Dot で直接読み取ったときだけ行います。SMS やメッセンジャーで届いた接続リンクは押さないでください。</string>
+    <string name="pc_link_block_msg">安全のため、PC との接続は自分の PC 画面の QR を JAI で直接読み取ったときだけ行います。SMS やメッセンジャーで届いた接続リンクは押さないでください。</string>
     <string name="pcc_switch">この PC から電話・メッセージ</string>
     <string name="pcc_on">オン</string>
     <string name="pcc_off">オフ</string>
@@ -35,7 +35,7 @@
     <string name="pcc_not_allowed">スマホでこの PC の電話・メッセージを許可してください（設定 → PC で使う）。</string>
     <string name="pcc_bad_number">番号を確認してください。</string>
     <string name="pcc_empty">送る内容がありません。</string>
-    <string name="pcc_no_sms">このスマホでは Kimchi Dot がメッセージを送れません（SMS 権限を確認）。</string>
+    <string name="pcc_no_sms">このスマホでは JAI がメッセージを送れません（SMS 権限を確認）。</string>
     <string name="pcc_no_aitel">AI 電話が設定されていません。</string>
     <string name="pcc_limit">PC から送れる上限を超えました。少し後でもう一度お試しください。</string>
     <string name="pcc_sent">送信しました</string>
@@ -44,7 +44,7 @@
     <string name="pcc_fail">できませんでした</string>
     <string name="pcc_note_sms">%1$s からメッセージ → %2$s</string>
     <string name="pcc_note_call">%1$s から AI 電話 → %2$s</string>
-    <string name="pcc_no_call">このスマホでは Kimchi Dot が直接電話をかけられません（電話の権限を確認）。</string>
+    <string name="pcc_no_call">このスマホでは JAI が直接電話をかけられません（電話の権限を確認）。</string>
     <string name="pcc_called">スマホが電話をかけています</string>
     <string name="pcc_note_dial">%1$s から電話 → %2$s</string>
     <string name="pcc_req_title">%1$s が電話・メッセージを使おうとしています</string>

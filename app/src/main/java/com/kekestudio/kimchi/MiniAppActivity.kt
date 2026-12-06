@@ -61,7 +61,7 @@ class MiniAppActivity : AppCompatActivity() {
                         if (BuildConfig.DEBUG) android.util.Log.i("KB", "miniapp error ${m.message().take(200)} line ${m.lineNumber()}") }
                     return true
                 }
-                // alert·confirm·prompt 는 주소 대신 앱 이름을 단 김치닷 창으로 보여 준다
+                // alert·confirm·prompt 는 주소 대신 앱 이름을 단 JAI 창으로 보여 준다
                 override fun onJsAlert(view: WebView, url: String?, message: String?, result: android.webkit.JsResult): Boolean {
                     dialog(message).setPositiveButton(android.R.string.ok) { _, _ -> result.confirm() }.setOnCancelListener { result.cancel() }.show(); return true }
                 override fun onJsConfirm(view: WebView, url: String?, message: String?, result: android.webkit.JsResult): Boolean {

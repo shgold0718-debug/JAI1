@@ -11,7 +11,7 @@ import android.os.SystemClock
 import android.view.View
 import kotlin.math.sin
 
-/** 김치닷 얼굴 "닷": 빨강 둥근 네모 + 흰 눈 두 개(docs/art/v5/dot.svg 와 같은 모양). 가끔 깜빡이고, 일하는 중이면 눈이 좌우로 움직인다 */
+/** JAI 얼굴 "닷": 빨강 둥근 네모 + 흰 눈 두 개(docs/art/v5/dot.svg 와 같은 모양). 가끔 깜빡이고, 일하는 중이면 눈이 좌우로 움직인다 */
 class DotFace(ctx: Context) : View(ctx) {
     var working = false
         set(v) { if (field != v) { field = v; invalidate() } }

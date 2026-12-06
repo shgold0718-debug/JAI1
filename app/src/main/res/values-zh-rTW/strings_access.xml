@@ -19,5 +19,5 @@
     <string name="ac_cam_s">用相片提問</string>
     <string name="ac_notif">通知</string>
     <string name="ac_notif_s">傳送通知</string>
-    <string name="ac_foot">選用權限會在使用時詢問。不允許也可以使用 Kimchi Dot。</string>
+    <string name="ac_foot">選用權限會在使用時詢問。不允許也可以使用 JAI。</string>
 </resources>

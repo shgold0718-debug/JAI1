@@ -295,7 +295,7 @@ class ShopActivity : AppCompatActivity() {
             r.addView(l, lp(0, WRAP, 1f))
             r.addView(pill(if (on) "켜짐" else "꺼짐", if (on) c(R.color.brand) else c(R.color.soft), if (on) 0xFFFFFFFF.toInt() else c(R.color.ink)) {
                 if (key == "auto" && !on) androidx.appcompat.app.AlertDialog.Builder(this).setTitle("자동 응대를 켤까요?")
-                    .setMessage("손님 문자에 김치닷이 가게 이름으로 바로 답장을 보냅니다. 꺼 두면 답장 초안만 만들고 사장님이 눌러야 나갑니다.")
+                    .setMessage("손님 문자에 JAI가 가게 이름으로 바로 답장을 보냅니다. 꺼 두면 답장 초안만 만들고 사장님이 눌러야 나갑니다.")
                     .setPositiveButton("켜기") { _, _ -> save(); Shop.saveProfile(this, Shop.profile(this).put(key, true)); paint() }.setNegativeButton("취소", null).show()
                 else { save(); Shop.saveProfile(this, Shop.profile(this).put(key, !on)); paint() }
             }, lp(WRAP, dp(40)))
@@ -334,7 +334,7 @@ class ShopActivity : AppCompatActivity() {
         if (Shop.smsOn(this)) {
             val granted = listOf(android.Manifest.permission.RECEIVE_SMS, android.Manifest.permission.SEND_SMS, android.Manifest.permission.READ_SMS)
                 .all { checkSelfPermission(it) == android.content.pm.PackageManager.PERMISSION_GRANTED }
-            val why = when { !Sms.allowed(this) -> "김치닷을 기본 디지털 어시스턴트로 지정해야 문자 예약을 받을 수 있어요"; !granted -> "문자 권한을 허용해야 문자 예약을 받을 수 있어요"; else -> null }
+            val why = when { !Sms.allowed(this) -> "JAI를 기본 디지털 어시스턴트로 지정해야 문자 예약을 받을 수 있어요"; !granted -> "문자 권한을 허용해야 문자 예약을 받을 수 있어요"; else -> null }
             if (why != null) {
                 val r = Ui.hbox(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(6), 0, dp(6)) }
                 r.addView(text("⚠ $why", 13f, c(R.color.brand), true), lp(0, WRAP, 1f))

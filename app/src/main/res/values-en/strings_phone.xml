@@ -201,7 +201,7 @@
     <string name="p_yt_v">⬇️ Video %1$s</string>
     <string name="p_yt_a">⬇️ Audio %1$s</string>
     <string name="p_pick_cancelled">Nothing selected, so nothing was attached (cancelled)</string>
-    <string name="p_pick_no_screen">Kimchi Dot was not on screen, so the picker could not open. Keep the app open and try again.</string>
+    <string name="p_pick_no_screen">JAI was not on screen, so the picker could not open. Keep the app open and try again.</string>
     <string name="p_pick_unreadable">Could not read the selected file, so it was not attached. Please pick another one.</string>
     <string name="p_att_clear_n">🧹 Clear all %1$d attachments</string>
 </resources>

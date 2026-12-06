@@ -2,10 +2,10 @@
 <resources>
     <string name="oauth_wait_ch">ChatGPT ログイン</string>
     <string name="oauth_wait_title">ChatGPT のログインを待っています</string>
-    <string name="oauth_wait_text">ブラウザでログインを終えると Kimchi Dot に戻ります</string>
+    <string name="oauth_wait_text">ブラウザでログインを終えると JAI に戻ります</string>
     <string name="oauth_err_net">インターネットに接続できませんでした。接続を確認して、もう一度押してください</string>
     <string name="oauth_err_timeout">10 分以内にログインが終わりませんでした。もう一度接続を押してください</string>
     <string name="work_keep_ch">作業中の維持</string>
-    <string name="work_keep_title">Kimchi Dot が作業中</string>
+    <string name="work_keep_title">JAI が作業中</string>
     <string name="work_keep_text">他のアプリを使っていても続けます。終わったらお知らせします</string>
 </resources>

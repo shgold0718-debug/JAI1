@@ -9,7 +9,7 @@ import org.json.JSONObject
 internal object LearnedWorkflows {
     private fun remember(ctx: Context, name: String, steps: List<String>, ask: String) {
         if (Skills.byName(ctx, name) != null) return
-        Skills.add(ctx, name, name, steps.joinToString("\n"), from = "김치닷", ask = ask)
+        Skills.add(ctx, name, name, steps.joinToString("\n"), from = "JAI", ask = ask)
     }
 
     fun record(ctx: Context, cards: JSONArray) {

@@ -134,7 +134,7 @@ class Agent(private val ctx: Context, private val store: Store) {
     private val env = com.kekestudio.kimchi.tools.ToolEnv(ctx, store)
 
     /** 스토어(Google Play)판: 빠진 도구와 문자 처리 방식 */
-    private val STORE_NOTE = if (!BuildConfig.STORE) "" else "\n\n[이 버전] video_download 도구는 없다. ${if (BuildConfig.SMS_NEEDS_ASSISTANT) "문자 읽기·보내기는 김치닷이 기본 디지털 어시스턴트 앱으로 지정돼 있을 때만 된다. " else ""}남의 유튜브 영상은 받지 않고 youtube_transcript 요약이나 유튜브 앱 보기를 제안한다."
+    private val STORE_NOTE = if (!BuildConfig.STORE) "" else "\n\n[이 버전] video_download 도구는 없다. ${if (BuildConfig.SMS_NEEDS_ASSISTANT) "문자 읽기·보내기는 JAI가 기본 디지털 어시스턴트 앱으로 지정돼 있을 때만 된다. " else ""}남의 유튜브 영상은 받지 않고 youtube_transcript 요약이나 유튜브 앱 보기를 제안한다."
 
     /** 해줘 리스트에서 시작한 부탁이면 그 스킬 절차(이번 부탁 한 번만) */
     @Volatile var skill: String? = null

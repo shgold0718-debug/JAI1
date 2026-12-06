@@ -22,7 +22,7 @@ class NowPlayingTool : AgentTool {
         JSONObject().put("action", s("info | pause | play | next | prev")), emptyList())
     override fun label(a: JSONObject) = "🎵 ${ToolText.t(R.string.t_lb_playing)}"
     override fun run(env: ToolEnv, a: JSONObject): String {
-        if (!Messengers.enabled(env.ctx)) return "알림 읽기 연결이 꺼져 있어 재생 상태를 볼 수 없음. 사용자에게 🔗 연결에서 '김치닷' 알림 접근을 켜 달라고 할 것"
+        if (!Messengers.enabled(env.ctx)) return "알림 읽기 연결이 꺼져 있어 재생 상태를 볼 수 없음. 사용자에게 🔗 연결에서 'JAI' 알림 접근을 켜 달라고 할 것"
         val list = runCatching { env.ctx.getSystemService(MediaSessionManager::class.java).getActiveSessions(ComponentName(env.ctx, MessengerListener::class.java)) }.getOrDefault(emptyList())
         val c = list.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING } ?: list.firstOrNull() ?: return "지금 재생 중인 것이 없음"
         when (a.optString("action", "info")) {

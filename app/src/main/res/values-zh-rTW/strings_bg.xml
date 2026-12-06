@@ -154,7 +154,7 @@
     <string name="b_btn_ledger">記一筆</string>
     <string name="b_btn_contact">儲存聯絡人</string>
     <string name="b_btn_open">開啟</string>
-    <string name="b_ac_store_only">把 Kimchi Dot 設為預設數位助理應用程式後才能讀取和傳送簡訊</string>
+    <string name="b_ac_store_only">把 JAI 設為預設數位助理應用程式後才能讀取和傳送簡訊</string>
     <string name="b_ac_no_service">沒有訊號，無法傳簡訊（請檢查SIM卡・訊號）</string>
     <string name="b_ac_send_fail">傳送失敗：%1$s</string>
     <string name="b_ac_task_added">已加入待辦</string>

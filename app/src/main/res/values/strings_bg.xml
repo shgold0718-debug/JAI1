@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Notifications & background work (root package files). Key prefix b_ -->
 <resources>
-    <string name="b_name">김치</string>
+    <string name="b_name">장씨</string>
     <string name="b_ch_wake">부르면 듣기</string>
     <string name="b_ch_brief">아침 브리핑</string>
     <string name="b_ch_bulk">단체 문자</string>
@@ -16,14 +16,14 @@
     <string name="b_ch_aitel_out">AI 전화 결과</string>
     <string name="b_ch_aitel_in">AI 비서가 받은 전화</string>
     <string name="b_ch_aitel_urgent">AI 비서 · 급한 전화</string>
-    <string name="b_wake_listening">“김치야” 부르면 들어요</string>
-    <string name="b_wake_rest">“김치야” 쉬는 중(화면 꺼짐·배터리)</string>
+    <string name="b_wake_listening">“장씨야” 부르면 들어요</string>
+    <string name="b_wake_rest">“장씨야” 쉬는 중(화면 꺼짐·배터리)</string>
     <string name="b_wake_no_speech">음성 인식을 쓸 수 없어요</string>
     <string name="b_wake_hearing">듣고 있어요…</string>
     <string name="b_wake_yes">네</string>
-    <string name="b_wake_tag">🎤 김치야</string>
+    <string name="b_wake_tag">🎤 장씨야</string>
     <string name="b_off">끄기</string>
-    <string name="b_brief_title">김치 · 오늘</string>
+    <string name="b_brief_title">장씨 · 오늘</string>
     <string name="b_bulk_progress">단체 문자 보내는 중 %1$d/%2$d</string>
     <string name="b_pause">⏸ 멈춤</string>
     <string name="b_bulk_paused">⏸ 단체 문자 멈춤: %1$d명 보냄 · %2$d명 안 보냄</string>
@@ -45,7 +45,7 @@
     <string name="b_pw_needs_pick">⚠ ‘%1$s’ 가격 알림은 검색 화면을 지켜보고 있어 값을 믿을 수 없어요. 상품을 골라 다시 등록해 주세요.</string>
     <string name="b_pw_drop">🔔 가격 하락! %1$s · %2$s → %3$s</string>
     <string name="b_pw_open_soon">🎫 10분 뒤 티켓 오픈: %1$s</string>
-    <string name="b_pw_title">김치가 대신 기다렸어요</string>
+    <string name="b_pw_title">장씨가 대신 기다렸어요</string>
     <string name="b_open_link">바로 가기</string>
     <string name="b_tn_lunch">🍱 점심 추천</string>
     <string name="b_tn_dinner">🍽️ 저녁 추천</string>
@@ -59,15 +59,15 @@
     <string name="b_sc_got">받음: %1$s</string>
     <string name="b_sc_got_sent">받음: %1$s\n보냄: %2$s</string>
     <string name="b_sc_draft">%1$s\n→ 초안: %2$s</string>
-    <string name="b_sc_chat_confirmed">💬 %1$s: %2$s\n↳ 김치가 확정함: %3$s</string>
+    <string name="b_sc_chat_confirmed">💬 %1$s: %2$s\n↳ 장씨가 확정함: %3$s</string>
     <string name="b_sc_chat_end">💬 %1$s 문자 대화 끝\n%2$s</string>
-    <string name="b_sc_chat_auto">💬 %1$s: %2$s\n↳ 김치가 답함: %3$s</string>
+    <string name="b_sc_chat_auto">💬 %1$s: %2$s\n↳ 장씨가 답함: %3$s</string>
     <string name="b_sc_chat_draft">💬 %1$s: %2$s\n답장 초안이에요. 누르면 보내요.</string>
     <string name="b_rc_chat">✅ 예약 확정: %1$s · %2$s\n다른 곳에는 정중히 취소 문자를 보냈어요. 시간이 맞으면 일정에 넣어 두세요.</string>
     <string name="b_rc_title">✅ 예약 확정 · %1$s</string>
     <string name="b_rc_cal">%1$s 예약</string>
     <string name="b_sl_missed_title">예약 문자를 못 보냈어요</string>
-    <string name="b_sl_missed_body">%1$s %2$s: 폰이 꺼져 있었어요. 다시 보낼지 김치에게 말해 주세요</string>
+    <string name="b_sl_missed_body">%1$s %2$s: 폰이 꺼져 있었어요. 다시 보낼지 장씨에게 말해 주세요</string>
     <string name="b_sl_title">⏰ 예약 문자 · %1$s</string>
     <string name="b_sl_no_service">통신 서비스가 없어 못 보냈어요</string>
     <string name="b_fail_msg">실패: %1$s</string>
@@ -154,7 +154,7 @@
     <string name="b_btn_ledger">가계부에 적기</string>
     <string name="b_btn_contact">연락처에 저장</string>
     <string name="b_btn_open">열기</string>
-    <string name="b_ac_store_only">문자 읽기·보내기는 김치닷을 기본 디지털 어시스턴트 앱으로 지정한 뒤에 쓸 수 있어요</string>
+    <string name="b_ac_store_only">문자 읽기·보내기는 JAI를 기본 디지털 어시스턴트 앱으로 지정한 뒤에 쓸 수 있어요</string>
     <string name="b_ac_no_service">통신 서비스가 없어 문자를 보낼 수 없어요(유심·신호 확인)</string>
     <string name="b_ac_send_fail">보내기 실패: %1$s</string>
     <string name="b_ac_task_added">할 일에 넣었어요</string>

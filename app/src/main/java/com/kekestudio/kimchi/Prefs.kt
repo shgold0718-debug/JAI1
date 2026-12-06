@@ -41,9 +41,9 @@ object Prefs {
     var Context.gptKey: String get() = secret("gpt_key"); set(v) = setSecret("gpt_key", v)
     var Context.gptModel: String get() = s("gpt_model", "gpt-6.1-terra"); set(v) = put("gpt_model", v)
     var Context.userName: String get() = s("user_name"); set(v) = put("user_name", v)
-    /** 비서 이름(기본 김치 · 앱 언어별 기본값: Kimchi·キムチ. 한국어가 아닌데 기본값 "김치"로 저장돼 있으면 그 언어 기본 이름으로 보인다) */
+    /** 비서 이름(기본 "장씨"). 옛 기본값("김치"·"김치닷"·"JAI")으로 저장돼 있으면 새 기본 이름으로 보인다 */
     var Context.agentName: String
-        get() = s("agent_name").let { if (it.isEmpty() || (it == "김치" && !Lang.isKo(this))) tr(R.string.s_default_agent) else it }
+        get() = s("agent_name").let { if (it.isEmpty() || it in setOf("김치", "김치닷", "JAI")) tr(R.string.s_default_agent) else it }
         set(v) = put("agent_name", v)
     var Context.onboarded: Boolean
         get() = sp(this).getBoolean("onboarded", false)

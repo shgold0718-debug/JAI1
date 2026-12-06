@@ -19,5 +19,5 @@
     <string name="ac_cam_s">Ask with a photo</string>
     <string name="ac_notif">Notifications</string>
     <string name="ac_notif_s">Send you notifications</string>
-    <string name="ac_foot">Optional permissions are asked for when needed. You can use Kimchi Dot without allowing them.</string>
+    <string name="ac_foot">Optional permissions are asked for when needed. You can use JAI without allowing them.</string>
 </resources>

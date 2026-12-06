@@ -24,7 +24,7 @@ object PhoneActions {
     fun pickReason(): String = when (lastPick) {
         Pick.OK -> ""
         Pick.CANCELLED -> "사용자가 선택창에서 아무것도 고르지 않고 닫았음(선택 취소). 권한 문제가 아님"
-        Pick.NO_SCREEN -> "김치닷 화면이 앞에 없어 선택창을 띄우지 못했음. 앱을 연 채로 다시 부탁해 달라고 알릴 것. 권한 문제가 아님"
+        Pick.NO_SCREEN -> "JAI 화면이 앞에 없어 선택창을 띄우지 못했음. 앱을 연 채로 다시 부탁해 달라고 알릴 것. 권한 문제가 아님"
         Pick.UNREADABLE -> "고르긴 했지만 파일을 읽지 못했음(첨부 실패). 다른 사진으로 다시 골라 달라고 알릴 것"
     }
 

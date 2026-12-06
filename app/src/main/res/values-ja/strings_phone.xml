@@ -201,7 +201,7 @@
     <string name="p_yt_v">⬇️ 動画 %1$s</string>
     <string name="p_yt_a">⬇️ 音声 %1$s</string>
     <string name="p_pick_cancelled">何も選ばれなかったので添付しませんでした（選択キャンセル）</string>
-    <string name="p_pick_no_screen">Kimchi Dot の画面が前面になく、選択画面を開けませんでした。アプリを開いたままもう一度お試しください。</string>
+    <string name="p_pick_no_screen">JAI の画面が前面になく、選択画面を開けませんでした。アプリを開いたままもう一度お試しください。</string>
     <string name="p_pick_unreadable">選んだファイルを読み込めず、添付できませんでした。別のものを選んでください。</string>
     <string name="p_att_clear_n">🧹 添付 %1$d 件をすべてクリア</string>
 </resources>

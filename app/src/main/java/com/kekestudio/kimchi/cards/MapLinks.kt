@@ -14,7 +14,7 @@ import java.net.URLEncoder
  * 장소 JSON: name, address, lat, lng (lat/lng 가 없으면 이름+주소 검색으로)
  */
 object MapLinks {
-    private const val APP = "com.kekestudio.kimchi"
+    private const val APP = "com.jai.app"
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
 
     fun name(p: JSONObject) = p.optString("name").ifBlank { p.optString("title") }

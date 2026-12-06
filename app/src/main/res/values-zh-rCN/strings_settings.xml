@@ -5,7 +5,7 @@
     <string name="s_name">你的称呼</string>
     <string name="s_name_hint">例如：小王</string>
     <string name="s_agent_name">助手名字</string>
-    <string name="s_default_agent">Kimchi</string>
+    <string name="s_default_agent">장씨</string>
     <string name="s_briefing">☀️ 早间简报（天气·日程·待办）</string>
     <string name="s_wake" formatted="false">🎤 喊“Kimchi”就听（后台也可 · 仅亮屏时 · 电量低于15%暂停）</string>
     <string name="s_call_listen">📞 后台也能接好友来电（会显示静默通知）</string>
@@ -164,7 +164,7 @@
     <string name="s_w_mic">🎤\n说话</string>
     <string name="s_w_mic_cd">立即说话</string>
     <string name="s_ai_open">打开 AI 连接与模型设置</string>
-    <string name="ak_steps">还没有 %1$s 密钥？请点下面的按钮。登录后创建密钥并点复制，Kimchi Dot会自动连接。</string>
+    <string name="ak_steps">还没有 %1$s 密钥？请点下面的按钮。登录后创建密钥并点复制，JAI会自动连接。</string>
     <string name="ak_btn">获取密钥并立即连接</string>
     <string name="ak_paste">粘贴已复制的密钥并连接</string>
     <string name="ak_paste_none">没有已复制的 %1$s 密钥。请在密钥页面复制后再点一次。</string>

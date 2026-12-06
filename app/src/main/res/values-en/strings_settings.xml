@@ -5,7 +5,7 @@
     <string name="s_name">Your name</string>
     <string name="s_name_hint">e.g. Alex</string>
     <string name="s_agent_name">Assistant name</string>
-    <string name="s_default_agent">Kimchi</string>
+    <string name="s_default_agent">장씨</string>
     <string name="s_briefing">☀️ Morning briefing (weather · schedule · to-dos)</string>
     <string name="s_wake" formatted="false">🎤 Listen for “Hey Kimchi” (even in the background · screen on only · pauses below 15% battery)</string>
     <string name="s_call_listen">📞 Get friend calls in the background (shows a quiet notification)</string>
@@ -164,7 +164,7 @@
     <string name="s_w_mic">🎤\nTalk</string>
     <string name="s_w_mic_cd">Talk now</string>
     <string name="s_ai_open">Open AI connection &amp; model settings</string>
-    <string name="ak_steps">No %1$s key yet? Tap the button below. Sign in, create a key and tap copy. Kimchi Dot connects it for you.</string>
+    <string name="ak_steps">No %1$s key yet? Tap the button below. Sign in, create a key and tap copy. JAI connects it for you.</string>
     <string name="ak_btn">Get a key and connect</string>
     <string name="ak_paste">Paste copied key and connect</string>
     <string name="ak_paste_none">No copied %1$s key found. Copy it on the key page, then tap again.</string>

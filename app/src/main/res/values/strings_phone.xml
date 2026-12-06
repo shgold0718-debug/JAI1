@@ -63,13 +63,13 @@
     <string name="p_set_dnd">🌙 방해 금지</string>
     <string name="p_set_battery">🔋 배터리</string>
     <string name="p_set_storage">💾 저장공간</string>
-    <string name="p_set_notifications">🔔 김치닷 알림</string>
-    <string name="p_set_app_info">ℹ️ 김치닷 앱 정보</string>
+    <string name="p_set_notifications">🔔 JAI 알림</string>
+    <string name="p_set_app_info">ℹ️ JAI 앱 정보</string>
     <string name="p_set_location">📍 위치</string>
     <string name="p_set_all">⚙️ 전체 설정</string>
     <string name="p_sec_alarm">⏰ 알람·타이머 · 🔦 손전등</string>
     <string name="p_timer_min">⏲ %1$d분</string>
-    <string name="p_timer_label">김치닷 타이머</string>
+    <string name="p_timer_label">JAI 타이머</string>
     <string name="p_set_alarm">⏰ 알람 맞추기</string>
     <string name="p_alarms">⏰ 알람 목록</string>
     <string name="p_torch_off">🔦 손전등 끄기</string>
@@ -201,7 +201,7 @@
     <string name="p_yt_v">⬇️ 영상 %1$s</string>
     <string name="p_yt_a">⬇️ 소리 %1$s</string>
     <string name="p_pick_cancelled">고른 것이 없어 첨부하지 않았어요(선택 취소)</string>
-    <string name="p_pick_no_screen">김치닷 화면이 앞에 없어 선택창을 열지 못했어요. 앱을 연 채로 다시 해 주세요.</string>
+    <string name="p_pick_no_screen">JAI 화면이 앞에 없어 선택창을 열지 못했어요. 앱을 연 채로 다시 해 주세요.</string>
     <string name="p_pick_unreadable">고른 파일을 읽지 못해 첨부하지 못했어요. 다른 것으로 다시 골라 주세요.</string>
     <string name="p_att_clear_n">🧹 첨부 %1$d개 모두 비우기</string>
 </resources>

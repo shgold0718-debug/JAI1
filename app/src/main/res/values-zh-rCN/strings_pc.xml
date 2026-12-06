@@ -2,7 +2,7 @@
 <!-- PC 웹 화면(gimchi.app/pc) 연결 -->
 <resources>
     <string name="pc_title">在电脑上使用</string>
-    <string name="pc_lead">在电脑浏览器中打开 gimchi.app/pc，扫描屏幕上的二维码。从电脑发出的请求由这部手机上的 Kimchi Dot 来完成。</string>
+    <string name="pc_lead">在电脑浏览器中打开 gimchi.app/pc，扫描屏幕上的二维码。从电脑发出的请求由这部手机上的 JAI 来完成。</string>
     <string name="pc_scan">扫描二维码</string>
     <string name="pc_scan_hint">请把电脑屏幕上的二维码对准画面中央</string>
     <string name="pc_none">还没有连接电脑</string>
@@ -11,22 +11,22 @@
     <string name="pc_unlink">断开</string>
     <string name="pc_unlink_ask">要断开 %1$s 吗？</string>
     <string name="pc_confirm_title">要连接这台电脑吗？</string>
-    <string name="pc_confirm_msg">连接后，这部手机上的 Kimchi Dot 会执行从那台电脑发来的请求。只有当它是你现在正在看的电脑屏幕上的二维码时才连接。\n\n短信、电话、付款不能从电脑发出，只有在这部手机上点按后才会发出。</string>
+    <string name="pc_confirm_msg">连接后，这部手机上的 JAI 会执行从那台电脑发来的请求。只有当它是你现在正在看的电脑屏幕上的二维码时才连接。\n\n短信、电话、付款不能从电脑发出，只有在这部手机上点按后才会发出。</string>
     <string name="pc_connect">连接</string>
     <string name="pc_cancel">取消</string>
     <string name="pc_linking">正在连接…</string>
     <string name="pc_linked">已连接。请确认电脑屏幕上的确认数字是 %1$s。</string>
-    <string name="pc_bad_qr">这不是 Kimchi Dot 电脑页面的二维码</string>
+    <string name="pc_bad_qr">这不是 JAI 电脑页面的二维码</string>
     <string name="pc_need_camera">扫描二维码需要相机权限</string>
     <string name="pc_fail">连接失败：%1$s</string>
     <string name="pc_err_key">无法确认电脑。请重新生成二维码后再扫描。</string>
     <string name="pc_err_old">这个请求发出太久了，所以没有执行。请重新发送。</string>
-    <string name="pc_err_start">手机上没能马上开始。请查看手机上的 Kimchi Dot 画面。</string>
-    <string name="pc_err_run">没能完成请求。请打开手机上的 Kimchi Dot 查看。</string>
-    <string name="pc_note">对话内容只能在这部手机和电脑上解开。手机上打开着 Kimchi Dot 时会马上执行。</string>
+    <string name="pc_err_start">手机上没能马上开始。请查看手机上的 JAI 画面。</string>
+    <string name="pc_err_run">没能完成请求。请打开手机上的 JAI 查看。</string>
+    <string name="pc_note">对话内容只能在这部手机和电脑上解开。手机上打开着 JAI 时会马上执行。</string>
     <string name="pc_close">关闭</string>
     <string name="pc_link_block_title">不能通过链接连接</string>
-    <string name="pc_link_block_msg">为了安全，只有用 Kimchi Dot 直接扫描自己电脑屏幕上的二维码时才会连接电脑。如果这是通过短信或聊天软件收到的连接链接，请不要使用。</string>
+    <string name="pc_link_block_msg">为了安全，只有用 JAI 直接扫描自己电脑屏幕上的二维码时才会连接电脑。如果这是通过短信或聊天软件收到的连接链接，请不要使用。</string>
     <string name="pcc_switch">从这台电脑打电话·发短信</string>
     <string name="pcc_on">已开启</string>
     <string name="pcc_off">已关闭</string>
@@ -35,7 +35,7 @@
     <string name="pcc_not_allowed">请在手机上允许这台电脑的电话·短信（设置 → 在电脑上使用）。</string>
     <string name="pcc_bad_number">请检查号码。</string>
     <string name="pcc_empty">没有要发送的内容。</string>
-    <string name="pcc_no_sms">这部手机上 Kimchi Dot 无法发送短信（请检查短信权限）。</string>
+    <string name="pcc_no_sms">这部手机上 JAI 无法发送短信（请检查短信权限）。</string>
     <string name="pcc_no_aitel">尚未连接 AI 电话。</string>
     <string name="pcc_limit">已超过从电脑发送的上限，请稍后再试。</string>
     <string name="pcc_sent">已发送</string>
@@ -44,7 +44,7 @@
     <string name="pcc_fail">未能完成</string>
     <string name="pcc_note_sms">来自 %1$s 的短信 → %2$s</string>
     <string name="pcc_note_call">来自 %1$s 的 AI 电话 → %2$s</string>
-    <string name="pcc_no_call">这部手机上 Kimchi Dot 无法直接拨打电话（请检查电话权限）。</string>
+    <string name="pcc_no_call">这部手机上 JAI 无法直接拨打电话（请检查电话权限）。</string>
     <string name="pcc_called">手机正在拨打电话</string>
     <string name="pcc_note_dial">来自 %1$s 的电话 → %2$s</string>
     <string name="pcc_req_title">%1$s 想使用电话·短信</string>

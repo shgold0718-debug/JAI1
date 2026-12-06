@@ -1,3 +1,13 @@
+> ## JAI — 개인용 커스텀 빌드
+>
+> 이 저장소는 [johunsang/kimchidot](https://github.com/johunsang/kimchidot)(Apache License 2.0, Copyright 2026 TENMILES Inc.)를
+> 개인용으로 고친 판입니다. 앱 이름은 **JAI**, 비서 이름은 **장씨**입니다.
+> 원본의 상표 "김치닷", "Kimchi Dot"과 로고는 TENMILES Inc.의 것이며 이 판에는 쓰지 않습니다(원본 NOTICE 참고).
+> 원본 개발자·회사와 제휴하거나 그들이 검수한 판이 아닙니다.
+>
+> 빌드: `main` 에 푸시하면 GitHub Actions(`.github/workflows/build-apk.yml`)가 디버그 APK를 만들어
+> Release 에 `JAI-debug.apk` 로 올립니다.
+
 # 김치닷 (Kimchi Dot)
 
 **홈페이지 Homepage ホームページ**: [한국어](https://gimchi.app/?lang=ko) · [English](https://gimchi.app/?lang=en) · [日本語](https://gimchi.app/?lang=ja)

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 앱 아이콘 바탕: 김치 빨강 그러데이션 (tools/make_logo_v5.py) -->
+<!-- JAI 앱 아이콘 바탕: 어두운 남색 그러데이션(김치닷 로고를 쓰지 않기 위해 JAI 용으로 새로 그렸다) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient android:angle="270" android:startColor="#FF6A45" android:centerColor="#F03A23" android:endColor="#C81E12"/>
+    <gradient android:angle="270" android:startColor="#1A202D" android:centerColor="#121722" android:endColor="#090C12"/>
 </shape>

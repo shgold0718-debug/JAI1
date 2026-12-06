@@ -2,10 +2,10 @@
 <resources>
     <string name="oauth_wait_ch">ChatGPT 登录</string>
     <string name="oauth_wait_title">正在等待 ChatGPT 登录</string>
-    <string name="oauth_wait_text">在浏览器中完成登录后会回到 Kimchi Dot</string>
+    <string name="oauth_wait_text">在浏览器中完成登录后会回到 JAI</string>
     <string name="oauth_err_net">无法连接互联网。请检查网络后再点一次</string>
     <string name="oauth_err_timeout">未能在 10 分钟内完成登录。请再点一次连接</string>
     <string name="work_keep_ch">工作期间保持运行</string>
-    <string name="work_keep_title">Kimchi Dot 正在处理</string>
+    <string name="work_keep_title">JAI 正在处理</string>
     <string name="work_keep_text">使用其他应用时也会继续，完成后通知你</string>
 </resources>

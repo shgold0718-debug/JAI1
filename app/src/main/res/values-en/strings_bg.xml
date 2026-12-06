@@ -154,7 +154,7 @@
     <string name="b_btn_ledger">Add to budget</string>
     <string name="b_btn_contact">Save contact</string>
     <string name="b_btn_open">Open</string>
-    <string name="b_ac_store_only">Texting works after you set Kimchi Dot as the default digital assistant app</string>
+    <string name="b_ac_store_only">Texting works after you set JAI as the default digital assistant app</string>
     <string name="b_ac_no_service">Can\'t send texts: no service (check SIM/signal)</string>
     <string name="b_ac_send_fail">Send failed: %1$s</string>
     <string name="b_ac_task_added">Added to to-dos</string>

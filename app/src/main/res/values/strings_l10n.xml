@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="l_ob_next">다음</string>
-    <string name="l_ob_h0">김치닷은
+    <string name="l_ob_h0">JAI는
 AI 전화만 유료예요</string>
     <string name="l_ob_free">무료</string>
     <string name="l_ob_free_s">AI 전화 말고는 돈을 받지 않아요. 구독도 광고도 없어요.</string>
@@ -15,9 +15,9 @@ AI 전화만 유료예요</string>
     <string name="l_ob_pay_s">AI 요금은 쓴 만큼 그 회사에 직접 내요. 엑사원은 무료예요.</string>
     <string name="l_ob_h2">내 정보는\n이 폰 안에 있어요</string>
     <string name="l_ob_vault">키와 로그인은 폰 금고에</string>
-    <string name="l_ob_vault_s">API 키, 사이트 로그인, 대화는 이 폰에만 저장돼요. 김치닷 서버에 맡기지 않아요.</string>
+    <string name="l_ob_vault_s">API 키, 사이트 로그인, 대화는 이 폰에만 저장돼요. JAI 서버에 맡기지 않아요.</string>
     <string name="l_ob_noacct">가입이 없어요</string>
-    <string name="l_ob_noacct_s">김치닷 계정을 만들지 않아요. 이름도 이 폰에만 있어요.</string>
+    <string name="l_ob_noacct_s">JAI 계정을 만들지 않아요. 이름도 이 폰에만 있어요.</string>
     <string name="l_ob_ask">보내기 전에 꼭 물어요</string>
     <string name="l_ob_ask_s">결제, 문자·메일 발송, 예약 확정은 내가 눌러야만 돼요.</string>
     <string name="l_ob_h3">AI를 연결하면\n바로 시작해요</string>
@@ -32,7 +32,7 @@ AI 전화만 유료예요</string>
     <string name="l_on">켜짐</string>
     <string name="l_my_tel">AI 전화</string>
     <string name="l_connected">연결됨</string>
-    <string name="l_my_intro">김치닷 소개 다시 보기</string>
+    <string name="l_my_intro">JAI 소개 다시 보기</string>
     <string name="l_loading">불러오는 중…</string>
     <string name="l_load_fail">불러오지 못했어요: </string>
     <string name="l_dl_title">해줘</string>
@@ -129,16 +129,16 @@ AI 전화만 유료예요</string>
     <string name="ga_ok">비밀번호 자동완성: 구글 비밀번호 관리자</string>
     <string name="ga_later">나중에</string>
     <string name="ga_on">비밀번호는 구글에서 가져와요</string>
-    <string name="ga_on_s">크롬에 저장된 아이디·비밀번호가 김치닷 로그인 칸에 그대로 채워져요</string>
-    <string name="ex_wait_bar">엑사원 가입이나 로그인만 해 주세요 · 키는 김치닷이 자동으로 받아요</string>
+    <string name="ga_on_s">크롬에 저장된 아이디·비밀번호가 JAI 로그인 칸에 그대로 채워져요</string>
+    <string name="ex_wait_bar">엑사원 가입이나 로그인만 해 주세요 · 키는 JAI가 자동으로 받아요</string>
     <string name="ob_name_opt">부를 이름 (선택)</string>
-    <string name="ob_exa_easy">LG AI연구원의 무료 AI예요. 가입·로그인만 하면 키는 김치닷이 자동으로 받아요. 엑사원 키는 30일마다 바꿔야 하는데, 이것도 김치닷이 자동으로 바꿔요 · 무료라 답이 느려요(한 번에 20초~몇 분). 빠르게 쓰려면 GPT·제미나이·클로드를 연결하세요</string>
+    <string name="ob_exa_easy">LG AI연구원의 무료 AI예요. 가입·로그인만 하면 키는 JAI가 자동으로 받아요. 엑사원 키는 30일마다 바꿔야 하는데, 이것도 JAI가 자동으로 바꿔요 · 무료라 답이 느려요(한 번에 20초~몇 분). 빠르게 쓰려면 GPT·제미나이·클로드를 연결하세요</string>
     <string name="ob_other_ai">다른 AI 쓰기</string>
     <string name="setup_ask">처음 설정 도와줘</string>
     <string name="setup_lb">처음 설정</string>
     <string name="ex_other_title">엑사원 연결이 안 됐어요</string>
     <string name="ex_retry">다시 해 보기</string>
-    <string name="sg_q_autofill">크롬에 저장한 비밀번호를 김치닷에서도 쓸까요?</string>
+    <string name="sg_q_autofill">크롬에 저장한 비밀번호를 JAI에서도 쓸까요?</string>
     <string name="sg_q_briefing">아침 브리핑(날씨·일정·할 일)을 몇 시에 받을까요?</string>
     <string name="sg_q_aitel">가게·병원에 대신 전화해 물어봐요. AI 전화만 따로 결제하셔서 별도로 사용하시면 됩니다. 지금 설정할까요?</string>
     <string name="sg_q_done">이제 말로 부탁하세요. 이런 걸 해 볼까요?</string>

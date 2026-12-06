@@ -73,7 +73,7 @@ class ForeignActivity : AppCompatActivity() {
         }
         langs.addView(row)
         box.addView(langs, lp(MATCH, WRAP).apply { topMargin = dp(14) })
-        // 가장 큰 쓸모: 한국어를 못해도 김치닷이 한국어로 전화·예약·문자를 대신 한다(2026-11-20 사용자 "외국인에게 좋은 이유는 한국말로 전화가 가능하니까, 이걸 강조해줘")
+        // 가장 큰 쓸모: 한국어를 못해도 JAI가 한국어로 전화·예약·문자를 대신 한다(2026-11-20 사용자 "외국인에게 좋은 이유는 한국말로 전화가 가능하니까, 이걸 강조해줘")
         val h = HERO[code] ?: HERO.getValue("en")
         val hero = Ui.vbox(this).apply { background = round(c(R.color.brand), dp(24).toFloat()); setPadding(dp(20), dp(20), dp(20), dp(12)) }
         hero.addView(text(h.title, 24f, 0xFFFFFFFF.toInt(), true))

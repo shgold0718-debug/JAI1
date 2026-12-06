@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * 도구 `k_skill`: 한국 특화 스킬 모음 k-skill(MIT, github.com/NomaDamas/k-skill) 107개.
- * 설명서는 assets/kskill/<이름>.md (tools/import_kskill.py 로 갱신). 김치닷은 설명서대로 공개 주소를 불러 일을 끝낸다. 중계 서버는 우리 것(kskill.gimchi.app, kimchi/kskill-api).
+ * 설명서는 assets/kskill/<이름>.md (tools/import_kskill.py 로 갱신). JAI는 설명서대로 공개 주소를 불러 일을 끝낸다. 중계 서버는 우리 것(kskill.gimchi.app, kimchi/kskill-api).
  * 결제·발송·제출·취소·게시는 사용자 확인 뒤, 비밀번호는 다루지 않는다. 문자 인증번호는 비서가 직접 요청한 것만 browser_type(sms_code) 로 넣는다(2026-11-14, SmsCode.kt).
  */
 class KSkillTool : AgentTool {

@@ -251,8 +251,8 @@ object OAuthManager {
     @Volatile internal var launcher: Class<out android.app.Activity>? = null
 
     /**
-     * 로그인 주소를 연다. 화면(Activity)에서 부르면 브라우저를 앱 안의 창(커스텀 탭)으로 띄운다: 김치닷 위에 얹히는 창이라
-     * 로그인이 끝나 김치닷으로 돌아올 때 창이 같이 닫힌다(2026-11-27 사용자 "127.0.0.1 이 뜨면 브라우저를 닫아야 하는 거 아냐").
+     * 로그인 주소를 연다. 화면(Activity)에서 부르면 브라우저를 앱 안의 창(커스텀 탭)으로 띄운다: JAI 위에 얹히는 창이라
+     * 로그인이 끝나 JAI로 돌아올 때 창이 같이 닫힌다(2026-11-27 사용자 "127.0.0.1 이 뜨면 브라우저를 닫아야 하는 거 아냐").
      * 커스텀 탭을 모르는 브라우저는 평소처럼 열리고, 그때는 예전 방식(돌아가기 링크)으로 돌아온다.
      */
     private fun openBrowser(ctx: Context, url: String) {
@@ -294,14 +294,14 @@ object OAuthManager {
         }.toMap()
     }
 
-    /** 로그인이 끝나면 브라우저가 김치닷으로 바로 돌아오게 한다(자동으로 안 넘어가면 누를 단추). */
+    /** 로그인이 끝나면 브라우저가 JAI로 바로 돌아오게 한다(자동으로 안 넘어가면 누를 단추). */
     // 패키지는 지금 깔린 판의 것(원스토어·직접 설치판은 .one). 고정해 두면 그 판에서 브라우저가 Play 스토어 "항목을 찾을 수 없습니다"로 간다(2026-11-26 사용자 화면)
     private const val BACK = "intent://oauth-done#Intent;scheme=kimchidot;package=" + BuildConfig.APPLICATION_ID + ";end"
     private fun writeBack(sock: java.net.Socket, ok: Boolean) {
-        val msg = if (ok) "로그인 완료. 김치닷으로 돌아가는 중…" else "로그인이 취소됐어요."
+        val msg = if (ok) "로그인 완료. JAI로 돌아가는 중…" else "로그인이 취소됐어요."
         val html = "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>" +
             "<body style='font-family:sans-serif;padding:40px 24px;text-align:center;background:#0e0f12;color:#f4f5f7'><p style='font-size:20px'>$msg</p>" +
-            "<a href='$BACK' style='display:block;margin-top:28px;padding:18px;border-radius:28px;background:#f2452e;color:#fff;font-size:18px;text-decoration:none'>김치닷으로 돌아가기</a>" +
+            "<a href='$BACK' style='display:block;margin-top:28px;padding:18px;border-radius:28px;background:#f2452e;color:#fff;font-size:18px;text-decoration:none'>JAI로 돌아가기</a>" +
             "<script>location.href='$BACK'</script></body>"
         val body = html.toByteArray()
         val out = sock.getOutputStream()

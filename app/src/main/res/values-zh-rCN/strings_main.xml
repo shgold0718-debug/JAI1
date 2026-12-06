@@ -70,7 +70,7 @@
     <string name="m_unlock">解锁 %1$s</string>
     <string name="m_perm_title">%1$s 权限</string>
     <string name="m_perm_msg">完成这个请求需要它。只在手机里使用。</string>
-    <string name="m_perm_sms_msg">Kimchi Dot 将读取、发送和接收短信。为处理您的请求,短信内容和发件人号码可能会发送到您连接的 AI 服务。不会发送到或保存在 Kimchi Dot 服务器。只有在您点按确认卡片后才会发送短信。</string>
+    <string name="m_perm_sms_msg">JAI 将读取、发送和接收短信。为处理您的请求,短信内容和发件人号码可能会发送到您连接的 AI 服务。不会发送到或保存在 JAI 服务器。只有在您点按确认卡片后才会发送短信。</string>
     <string name="m_perm_allow">允许</string>
     <string name="m_perm_deny">暂不</string>
     <string name="m_perm_sms">💬 读取·发送短信</string>
@@ -210,7 +210,7 @@
     <string name="m_tab_chat">对话</string>
     <string name="m_tab_dolist">帮我做</string>
     <string name="m_tab_archive">收藏夹</string>
-    <string name="m_tab_my">我的 Kimchi Dot</string>
+    <string name="m_tab_my">我的 JAI</string>
     <string name="m_top_friends">好友</string>
     <string name="m_dr_chat">对话</string>
     <string name="m_ar_make">新建</string>
@@ -224,7 +224,7 @@
     <string name="m_my_ai_sub">正在使用：%1$s</string>
     <string name="m_my_safe">我的信息只留在这部手机里</string>
     <string name="m_my_safe_sub">密钥和登录信息只存在手机保险箱里，不会发送到我们的服务器</string>
-    <string name="m_my_safe_long">AI 密钥和网站登录信息只保存在这部手机的加密保险箱里。Kimchi Dot 不会替你输入密码或验证码，付款、发送、确认都由你亲自点。</string>
+    <string name="m_my_safe_long">AI 密钥和网站登录信息只保存在这部手机的加密保险箱里。JAI 不会替你输入密码或验证码，付款、发送、确认都由你亲自点。</string>
     <string name="m_my_conn">已连接的应用和服务</string>
     <string name="m_my_count">%1$d</string>
     <string name="m_my_scope">给好友的 Kimchi 看的范围</string>
@@ -235,12 +235,12 @@
     <string name="m_my_all">全部设置</string>
     <string name="m_my_help_t">客户支持</string>
     <string name="m_my_help">帮助</string>
-    <string name="m_my_help_ask">告诉我 Kimchi Dot 能帮我做什么</string>
+    <string name="m_my_help_ask">告诉我 JAI 能帮我做什么</string>
     <string name="m_my_report">报告问题</string>
     <string name="m_my_feedback">发送意见</string>
     <string name="m_my_terms">条款与隐私政策</string>
     <string name="m_my_sources">政府与公共信息来源</string>
-    <string name="m_my_sources_note">Kimchi Dot 不是政府机构，也不代表政府</string>
+    <string name="m_my_sources_note">JAI 不是政府机构，也不代表政府</string>
     <string name="m_my_ver">应用版本 %1$s</string>
     <string name="m_cd_mic">语音输入</string>
     <string name="m_cd_send">发送</string>
@@ -351,11 +351,11 @@
     <string name="m_conn_skip">跳过 · %1$s %2$d/%3$d</string>
     <string name="m_conn_all_done">已连接%1$d个服务。</string>
     <string name="m_conn_all_none">常用服务都已连接</string>
-    <string name="m_assist_title">将 Kimchi Dot 设为助理</string>
-    <string name="m_assist_msg">要读取和发送短信,请先把 Kimchi Dot 设为这部手机的默认数字助理应用,然后再说一次。</string>
+    <string name="m_assist_title">将 JAI 设为助理</string>
+    <string name="m_assist_msg">要读取和发送短信,请先把 JAI 设为这部手机的默认数字助理应用,然后再说一次。</string>
     <string name="m_assist_open">打开设置</string>
     <string name="m_status_sec">%1$d秒</string>
-    <string name="m_perm_loc_msg">用于天气、周边搜索和路线查询。位置信息可能会发送到天气和地图查询服务，不会保存在 Kimchi Dot 服务器上。</string>
+    <string name="m_perm_loc_msg">用于天气、周边搜索和路线查询。位置信息可能会发送到天气和地图查询服务，不会保存在 JAI 服务器上。</string>
     <string name="ai_need_title">需要先连接 AI</string>
     <string name="ai_need_text">用免费的 EXAONE 立即开始，或连接您正在使用的 AI。</string>
     <string name="ai_need_free">连接免费 EXAONE</string>

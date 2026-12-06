@@ -18,7 +18,7 @@ import com.kekestudio.kimchi.Ui.pill
 import com.kekestudio.kimchi.Ui.round
 import com.kekestudio.kimchi.Ui.text
 
-/** 나의 김치닷: AI 연결 상태 · 개인 정보 보호 · 연결된 앱 · 앱 사용 · 고객 지원. 세부 설정은 설정 화면으로 */
+/** 나의 JAI: AI 연결 상태 · 개인 정보 보호 · 연결된 앱 · 앱 사용 · 고객 지원. 세부 설정은 설정 화면으로 */
 class MyActivity : AppCompatActivity() {
     private lateinit var box: LinearLayout
 
@@ -47,7 +47,7 @@ class MyActivity : AppCompatActivity() {
         // 머리: 얼굴 + 이름
         val head = Ui.hbox(this).apply { gravity = Gravity.CENTER_VERTICAL }
         head.addView(DotFace(this), lp(dp(52), dp(52)).apply { marginEnd = dp(14) })
-        head.addView(text(Prefs.run { agentName }.let { n -> if (n.isBlank() || (n in setOf("김치닷", "김치") && !Lang.isKo(this))) getString(R.string.app_name) else n }, 24f, c(R.color.ink), true))   // 기본 이름(김치닷)은 앱 언어로
+        head.addView(text(Prefs.run { agentName }, 24f, c(R.color.ink), true))   // 비서 이름(기본 장씨)
         box.addView(head, lp(MATCH, WRAP).apply { bottomMargin = dp(18) })
         val settings = { startActivity(Intent(this, SettingsActivity::class.java)) }
 

@@ -12,13 +12,13 @@ import java.util.Locale
 
 /** 문자 보내기(사용자가 카드를 눌렀을 때만)·받은 문자 읽기 */
 object Sms {
-    /** 김치닷이 이 폰의 기본 디지털 어시스턴트 앱인가 */
+    /** JAI가 이 폰의 기본 디지털 어시스턴트 앱인가 */
     fun isAssistant(ctx: Context): Boolean {
         if (Build.VERSION.SDK_INT >= 29 && runCatching {
                 ctx.getSystemService(android.app.role.RoleManager::class.java)?.isRoleHeld(android.app.role.RoleManager.ROLE_ASSISTANT) == true }.getOrDefault(false)) return true
         return runCatching { android.provider.Settings.Secure.getString(ctx.contentResolver, "assistant").orEmpty().startsWith(ctx.packageName + "/") }.getOrDefault(false)
     }
-    /** Google Play 판은 김치닷이 기본 어시스턴트 앱일 때만 문자 권한을 쓴다(Play 문자 권한 정책). 직접 설치판·원스토어판은 늘 된다 */
+    /** Google Play 판은 JAI가 기본 어시스턴트 앱일 때만 문자 권한을 쓴다(Play 문자 권한 정책). 직접 설치판·원스토어판은 늘 된다 */
     fun allowed(ctx: Context) = !BuildConfig.SMS_NEEDS_ASSISTANT || isAssistant(ctx)
     fun canSend(ctx: Context) = allowed(ctx) && ctx.checkSelfPermission(Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
     fun canRead(ctx: Context) = allowed(ctx) && ctx.checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED

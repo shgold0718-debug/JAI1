@@ -346,7 +346,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
     private fun launchExtras(i: Intent?) {
         i ?: return
         if (ExaoneSetup.consumeStart(this, i)) startExaoneSetup()
-        // 다른 앱이 보낸 신호면(김치닷 표시가 없으면) 일을 시키는 값은 쓰지 않는다: 부탁 글·스킬·제안 표시·주소 열기·말로 듣기·루틴(2026-11-27 보안 점검)
+        // 다른 앱이 보낸 신호면(JAI 표시가 없으면) 일을 시키는 값은 쓰지 않는다: 부탁 글·스킬·제안 표시·주소 열기·말로 듣기·루틴(2026-11-27 보안 점검)
         // 부탁 글은 버리지 않고 입력칸에 넣어만 둔다(보내기는 사용자가 누른다)
         if (!Trusted.ok(this, i)) {
             val typed = i.getStringExtra(DoListActivity.EXTRA_ASK)?.takeIf { it.isNotBlank() }
@@ -553,7 +553,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
             runCatching { startForegroundService(Intent(this, WakeWordService::class.java).putExtra("pause", true)) }
         KimchiWidget.refresh(this)
         checkLock()
-        titleView.text = agentName.let { n -> if (n in setOf("김치닷", "김치") && !Lang.isKo(this)) getString(R.string.app_name) else n }
+        titleView.text = agentName
         if (!busy) { msgs.clear(); msgs.addAll(store.messages()); render() }
         if (!oauthLoggedIn && gptKey.isEmpty() && msgs.isEmpty()) render()
     }
@@ -602,7 +602,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
         // 왼쪽 ☰: 모든 메뉴
         top.addView(iconBtn(R.drawable.ic5_list_bold, getString(R.string.m_cd_more)) { showDrawer() },
             android.widget.FrameLayout.LayoutParams(dp(44), dp(44), Gravity.START or Gravity.CENTER_VERTICAL))
-        // 가운데: 김치닷 얼굴(깜빡임·일하는 중 움직임) + 이름 알약(누르면 나의 김치닷)
+        // 가운데: JAI 얼굴(깜빡임·일하는 중 움직임) + 이름 알약(누르면 나의 JAI)
         val face = Ui.vbox(this).apply { gravity = Gravity.CENTER_HORIZONTAL; setOnClickListener { startActivity(Intent(this@MainActivity, MyActivity::class.java)) } }
         dotFace = DotFace(this); face.addView(dotFace, lp(dp(48), dp(48)))
         agentCaption = text(getString(R.string.app_name), 12f, c(R.color.ink), true).apply {
@@ -1345,7 +1345,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
 
     private val OUTBOUND = setOf("sms", "sms_chat", "sms_bulk", "sms_later", "reserve_campaign", "ai_call", "call", "email", "messenger_reply", "kakao_send")
 
-    /** 해줘 리스트에서 시작한 부탁이면 말풍선 위에 「김치닷의 제안 · 제목」 */
+    /** 해줘 리스트에서 시작한 부탁이면 말풍선 위에 「JAI의 제안 · 제목」 */
     /** 상태 줄 다시 그리기 */
     /** 지금 하는 단계(찾는 중·검색 중 등). 비어 있으면 "생각하는 중…" */
     private var nowStep = ""
@@ -1395,7 +1395,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
         val session = CommandSession { agent.cancel || Agent.stopAll }
         session.publishAllowance = Browser.publishAllowed
         Browser.publishAllowed = 0
-        val request = Msg("user", s, ts = requestTime, steps = if (title.isNotEmpty()) "김치닷의 제안 · $title" else "")
+        val request = Msg("user", s, ts = requestTime, steps = if (title.isNotEmpty()) "JAI의 제안 · $title" else "")
         val unfinished = commands.values.mapTo(hashSetOf()) { it.request.ts }
         val history = if (solo) listOf(request) else msgs.filterNot { it.role == "user" && it.ts in unfinished } + request
         agent.attachments = com.kekestudio.kimchi.phone.Attachments.takeFresh(this)
@@ -1794,7 +1794,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
             .setTitle(getString(R.string.m_hello)).setView(box).setCancelable(false)
             .setPositiveButton(getString(R.string.m_start)) { _, _ ->
                 userName = me.text.toString().trim()
-                agentName = bot.text.toString().trim().ifEmpty { getString(R.string.app_name) }
+                agentName = bot.text.toString().trim().ifEmpty { getString(R.string.s_default_agent) }
                 onboarded = true; titleView.text = agentName; render()
             }.show()
     }
@@ -2442,12 +2442,12 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
         return card
     }
 
-    /** 아래 탭: 대화 · 해줘 · 보관함 · 나의 김치닷(지금 화면은 sel) */
+    /** 아래 탭: 대화 · 해줘 · 보관함 · 나의 JAI(지금 화면은 sel) */
     private fun tabBar(sel: Int): View = Tabs.bar(this, sel, browserPinned) { toggleBrowser() }
 
     /** ☰ 메뉴: 화면 이동 + 자주 쓰는 기능 */
     private fun showDrawer() = sheet(getString(R.string.app_name)) { box, _ ->
-        // 탭(대화·해줘·보관함·나의 김치닷)과 겹치는 줄은 두지 않는다. 자주 쓰는 기능을 3칸 카드로
+        // 탭(대화·해줘·보관함·나의 JAI)과 겹치는 줄은 두지 않는다. 자주 쓰는 기능을 3칸 카드로
         val items = listOf<Triple<Int, Int, () -> Unit>>(
             Triple(R.drawable.ic5_rocket_launch, if (autoMode) R.string.m_auto_on_plain else R.string.m_auto_off_plain) { autoBtnView?.performClick(); Unit },
             Triple(R.drawable.ic5_waveform, R.string.m_cd_talk) { toggleTalk() },

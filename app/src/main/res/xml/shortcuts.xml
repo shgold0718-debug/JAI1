@@ -3,19 +3,19 @@
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut android:shortcutId="talk" android:enabled="true" android:icon="@drawable/ic5_microphone"
         android:shortcutShortLabel="@string/m_sc_talk" android:shortcutLongLabel="@string/m_sc_talk">
-        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.kekestudio.kimchi" android:targetClass="com.kekestudio.kimchi.MainActivity">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jai.app" android:targetClass="com.kekestudio.kimchi.MainActivity">
             <extra android:name="open" android:value="talk" />
         </intent>
     </shortcut>
     <shortcut android:shortcutId="dolist" android:enabled="true" android:icon="@drawable/ic5_compass"
         android:shortcutShortLabel="@string/m_tab_dolist" android:shortcutLongLabel="@string/m_tab_dolist">
-        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.kekestudio.kimchi" android:targetClass="com.kekestudio.kimchi.MainActivity">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jai.app" android:targetClass="com.kekestudio.kimchi.MainActivity">
             <extra android:name="open" android:value="dolist" />
         </intent>
     </shortcut>
     <shortcut android:shortcutId="browser" android:enabled="true" android:icon="@drawable/ic5_globe"
         android:shortcutShortLabel="@string/m_tab_browser" android:shortcutLongLabel="@string/m_tab_browser">
-        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.kekestudio.kimchi" android:targetClass="com.kekestudio.kimchi.MainActivity">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jai.app" android:targetClass="com.kekestudio.kimchi.MainActivity">
             <extra android:name="open" android:value="browser" />
         </intent>
     </shortcut>

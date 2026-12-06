@@ -66,7 +66,7 @@ class PcLinkActivity : AppCompatActivity() {
         i.data = null
         // 링크(문자·카톡·웹 페이지)로 들어온 것은 짝짓지 않는다: 남이 만든 연결 주소를 눌러 "연결"만 누르면 그 사람 PC 가 내 폰에 붙었다(2026-11-27 보안 점검).
         // 짝짓기는 이 화면의 [QR 찍기]로 내 눈앞의 PC 화면을 찍을 때만 한다
-        if (!raw.contains('?')) return   // 값 없이 화면만 연 것(홈페이지의 "김치닷에서 열기")
+        if (!raw.contains('?')) return   // 값 없이 화면만 연 것(홈페이지의 "JAI에서 열기")
         if (PcLink.parse(raw) == null) Toast.makeText(this, tr(R.string.pc_bad_qr), Toast.LENGTH_LONG).show()
         else AlertDialog.Builder(this).setTitle(tr(R.string.pc_link_block_title)).setMessage(tr(R.string.pc_link_block_msg))
             .setPositiveButton(tr(R.string.pc_scan)) { _, _ -> startScan() }.setNegativeButton(tr(R.string.pc_cancel), null).show()

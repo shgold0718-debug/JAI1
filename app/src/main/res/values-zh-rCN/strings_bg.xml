@@ -154,7 +154,7 @@
     <string name="b_btn_ledger">记一笔</string>
     <string name="b_btn_contact">保存联系人</string>
     <string name="b_btn_open">打开</string>
-    <string name="b_ac_store_only">把 Kimchi Dot 设为默认数字助理应用后才能读取和发送短信</string>
+    <string name="b_ac_store_only">把 JAI 设为默认数字助理应用后才能读取和发送短信</string>
     <string name="b_ac_no_service">无信号，无法发短信（请检查SIM卡·信号）</string>
     <string name="b_ac_send_fail">发送失败：%1$s</string>
     <string name="b_ac_task_added">已加入待办</string>

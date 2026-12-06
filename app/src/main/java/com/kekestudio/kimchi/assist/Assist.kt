@@ -64,7 +64,7 @@ object ScreenText {
     fun compose(url: String, text: String): String = listOf(url, text).filter { it.isNotBlank() }.joinToString("\n")
 }
 
-/** 도우미 앱 목록에 뜨려면 음성 인식 서비스가 하나 있어야 한다. 김치닷은 자체 음성 입력을 쓰므로 여기는 비워 둔다 */
+/** 도우미 앱 목록에 뜨려면 음성 인식 서비스가 하나 있어야 한다. JAI는 자체 음성 입력을 쓰므로 여기는 비워 둔다 */
 class AssistRecognition : RecognitionService() {
     override fun onStartListening(intent: Intent?, cb: Callback?) { runCatching { cb?.error(SpeechRecognizer.ERROR_RECOGNIZER_BUSY) } }
     override fun onCancel(cb: Callback?) {}

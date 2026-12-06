@@ -5,7 +5,7 @@
     <string name="s_name">あなたの呼び名</string>
     <string name="s_name_hint">例：たろう</string>
     <string name="s_agent_name">アシスタントの名前</string>
-    <string name="s_default_agent">キムチ</string>
+    <string name="s_default_agent">장씨</string>
     <string name="s_briefing">☀️ 朝のブリーフィング（天気・予定・ToDo）</string>
     <string name="s_wake" formatted="false">🎤 「キムチ」と呼ぶと聞き取り（バックグラウンドでも · 画面オン時のみ · 電池15%未満は休止）</string>
     <string name="s_call_listen">📞 バックグラウンドでも友だちの通話を受ける（通知が静かに表示されます）</string>
@@ -164,7 +164,7 @@
     <string name="s_w_mic">🎤\n話す</string>
     <string name="s_w_mic_cd">すぐ話す</string>
     <string name="s_ai_open">AI接続・モデル設定を開く</string>
-    <string name="ak_steps">%1$s のキーがなければ下のボタンを押してください。ログインしてキーを作り、コピーを押すだけでKimchi Dotが接続します。</string>
+    <string name="ak_steps">%1$s のキーがなければ下のボタンを押してください。ログインしてキーを作り、コピーを押すだけでJAIが接続します。</string>
     <string name="ak_btn">キーを取得してすぐ接続</string>
     <string name="ak_paste">コピーしたキーを貼り付けて接続</string>
     <string name="ak_paste_none">コピーした %1$s のキーがありません。キー画面でコピーしてからもう一度押してください。</string>

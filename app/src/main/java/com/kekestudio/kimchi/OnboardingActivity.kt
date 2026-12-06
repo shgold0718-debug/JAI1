@@ -130,7 +130,7 @@ class OnboardingActivity : AppCompatActivity() {
                 if (GoogleAutofill.isGoogle(this)) add(text(getString(R.string.ga_ok), 14f, c(R.color.sub)))
                 val me = EditText(this).apply { hint = getString(R.string.ob_name_opt); setText(userName); typeface = regular(); textSize = 16f; setTextColor(c(R.color.ink)); setHintTextColor(c(R.color.sub))
                     background = round(c(R.color.card), dp(16).toFloat()); setPadding(dp(16), dp(14), dp(16), dp(14)) }
-                fun finishOb(i: Intent) { userName = me.text.toString().trim(); if (agentName.isBlank() || agentName == "김치") agentName = getString(R.string.app_name); onboarded = true
+                fun finishOb(i: Intent) { userName = me.text.toString().trim(); if (agentName.isBlank() || agentName in setOf("김치", "JAI")) agentName = getString(R.string.s_default_agent); onboarded = true
                     startActivity(i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)); finish() }
                 fun done() = finishOb(Trusted.main(this))
                 val connected = aiOn()
@@ -175,7 +175,7 @@ class OnboardingActivity : AppCompatActivity() {
             v.alpha = 0f; v.translationY = dp(18).toFloat()
             v.animate().alpha(1f).translationY(0f).setStartDelay(80L + i * 70L).setDuration(380)
                 .setInterpolator(android.view.animation.OvershootInterpolator(1.1f)).start()
-            // 첫 화면의 김치닷 얼굴은 통 튀어 오른다
+            // 첫 화면의 JAI 얼굴은 통 튀어 오른다
             if (v is DotFace) { v.scaleX = 0.6f; v.scaleY = 0.6f; v.animate().scaleX(1f).scaleY(1f).alpha(1f).translationY(0f).setDuration(520).setInterpolator(android.view.animation.OvershootInterpolator(2.4f)).start() }
         }
     }

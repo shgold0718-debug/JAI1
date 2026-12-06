@@ -37,9 +37,9 @@ object SetupGuide {
         val how = if (mayAsk) "지금 단계 하나만 묻고, 사용자가 다른 부탁을 하면 그 부탁을 먼저 들어준 뒤 이어 간다."
             else "이번 답에는 설정 질문을 꺼내지도 답 끝에 붙이지도 않는다. 사용자의 말이 설정 질문에 대한 답(이름, '그냥 넘어가', 시간 고르기 등)일 때만 phone_more 로 반영하고 다음 단계 하나를 묻는다. 다른 부탁이면 그 부탁만 한다."
         val g = if (GoogleAutofill.isGoogle(ctx)) "이미 구글(물을 필요 없이 '구글 비밀번호 쓰는 중'만 한 줄 알리고 action=autofill)" else "구글 아님"
-        return "\n\n[처음 설정 안내 중 — 김치닷이 하나씩] 남은 단계: ${l.joinToString(" → ")}. $how 말은 1~2줄, 사용자 언어로.\n" +
+        return "\n\n[처음 설정 안내 중 — JAI가 하나씩] 남은 단계: ${l.joinToString(" → ")}. $how 말은 1~2줄, 사용자 언어로.\n" +
             "· name: 부를 이름을 짧게 묻는다(카드 없이). 답하면 phone_more what=setup action=name value=이름. '그냥 넘어가'면 action=skip step=name\n" +
-            "· autofill(비밀번호): 지금 $g. 구글이 아니면 '크롬에 저장한 비밀번호를 김치닷에서도 쓰려면 구글로 바꿔요' + ask_choices [구글로 바꾸기, 나중에] → 바꾸기면 action=autofill, 나중에면 action=skip step=autofill. 삼성 패스는 권하지 않는다\n" +
+            "· autofill(비밀번호): 지금 $g. 구글이 아니면 '크롬에 저장한 비밀번호를 JAI에서도 쓰려면 구글로 바꿔요' + ask_choices [구글로 바꾸기, 나중에] → 바꾸기면 action=autofill, 나중에면 action=skip step=autofill. 삼성 패스는 권하지 않는다\n" +
             "· briefing: 아침 브리핑(날씨·일정·할 일) 받을지 ask_choices [7시, 8시, 9시, 안 받기] → action=briefing hour=7|8|9 또는 hour=0\n" +
             "· aitel: '가게·병원에 대신 전화해 물어봐요. AI 전화만 따로 결제하셔서 별도로 사용하시면 됩니다' + ask_choices [지금 설정, 나중에] → 지금이면 action=aitel(설정 화면이 열림), 나중에면 action=skip step=aitel\n" +
             "단계 고르기 카드는 phone_more 가 직접 띄운다 — ask_choices 를 따로 부르지 말고 말만 한 줄. 끝나면 '이제 말로 부탁하세요' 한 줄."

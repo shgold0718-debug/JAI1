@@ -5,10 +5,10 @@
     <string name="s_name">이름</string>
     <string name="s_name_hint">주인님</string>
     <string name="s_agent_name">비서 이름</string>
-    <string name="s_default_agent">김치</string>
+    <string name="s_default_agent">장씨</string>
     <string name="s_briefing">☀️ 아침 브리핑 (날씨·일정·할 일)</string>
-    <string name="s_wake" formatted="false">🎤 “김치야” 부르면 듣기 (앱이 앞에 없어도 · 화면 켜져 있을 때만 · 배터리 15% 아래면 쉼)</string>
-    <string name="s_call_listen">📞 김치가 뒤에 있어도 친구 전화 받기 (알림이 조용히 떠 있음)</string>
+    <string name="s_wake" formatted="false">🎤 “장씨야” 부르면 듣기 (앱이 앞에 없어도 · 화면 켜져 있을 때만 · 배터리 15% 아래면 쉼)</string>
+    <string name="s_call_listen">📞 장씨가 뒤에 있어도 친구 전화 받기 (알림이 조용히 떠 있음)</string>
     <string name="s_hour">%1$d시</string>
     <string name="s_voice">목소리</string>
     <string name="s_voice_default">폰 기본 목소리</string>
@@ -164,7 +164,7 @@
     <string name="s_w_mic">🎤\n말하기</string>
     <string name="s_w_mic_cd">바로 말하기</string>
     <string name="s_ai_open">AI 연결·모델 설정 열기</string>
-    <string name="ak_steps">%1$s 키가 없으면 아래 버튼을 누르세요. 로그인해서 키를 만들고 복사만 누르면 김치닷이 알아서 연결해요.</string>
+    <string name="ak_steps">%1$s 키가 없으면 아래 버튼을 누르세요. 로그인해서 키를 만들고 복사만 누르면 JAI가 알아서 연결해요.</string>
     <string name="ak_btn">키 받아서 바로 연결</string>
     <string name="ak_paste">복사해 둔 키 붙여 넣어 연결</string>
     <string name="ak_paste_none">복사해 둔 %1$s 키가 없어요. 키 화면에서 복사한 뒤 다시 눌러 주세요.</string>

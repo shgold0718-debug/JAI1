@@ -9,7 +9,7 @@ import android.view.autofill.AutofillManager
 
 /**
  * 비밀번호 자동완성은 무조건 구글(2026-11-16 사용자 "무조건 구글이야", "삼성패스는 절대 쓰지마", "앱에서 띄우게 해").
- * 김치닷 안 브라우저의 로그인 칸은 폰 자동완성 서비스가 채우므로, 그 서비스가 구글이 아니면 바꾸는 화면을 띄운다(고르는 건 사용자).
+ * JAI 안 브라우저의 로그인 칸은 폰 자동완성 서비스가 채우므로, 그 서비스가 구글이 아니면 바꾸는 화면을 띄운다(고르는 건 사용자).
  */
 object GoogleAutofill {
     private const val GMS = "com.google.android.gms"

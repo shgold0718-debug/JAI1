@@ -2,7 +2,7 @@
 <!-- PC 웹 화면(gimchi.app/pc) 연결 -->
 <resources>
     <string name="pc_title">PC에서 쓰기</string>
-    <string name="pc_lead">PC 브라우저에서 gimchi.app/pc 를 열고 화면의 QR을 찍어 주세요. PC에서 보낸 부탁을 이 폰의 김치닷이 해 드려요.</string>
+    <string name="pc_lead">PC 브라우저에서 gimchi.app/pc 를 열고 화면의 QR을 찍어 주세요. PC에서 보낸 부탁을 이 폰의 JAI가 해 드려요.</string>
     <string name="pc_scan">QR 찍기</string>
     <string name="pc_scan_hint">PC 화면의 QR을 화면 가운데에 맞춰 주세요</string>
     <string name="pc_none">연결한 PC가 없어요</string>
@@ -11,22 +11,22 @@
     <string name="pc_unlink">끊기</string>
     <string name="pc_unlink_ask">%1$s 연결을 끊을까요?</string>
     <string name="pc_confirm_title">이 PC를 연결할까요?</string>
-    <string name="pc_confirm_msg">연결하면 그 PC에서 보낸 부탁을 이 폰의 김치닷이 실행해요. 지금 내가 보고 있는 PC 화면의 QR일 때만 연결하세요.\n\n문자·전화·결제는 PC에서 보낼 수 없고 이 폰에서 눌러야 나가요.</string>
+    <string name="pc_confirm_msg">연결하면 그 PC에서 보낸 부탁을 이 폰의 JAI가 실행해요. 지금 내가 보고 있는 PC 화면의 QR일 때만 연결하세요.\n\n문자·전화·결제는 PC에서 보낼 수 없고 이 폰에서 눌러야 나가요.</string>
     <string name="pc_connect">연결</string>
     <string name="pc_cancel">취소</string>
     <string name="pc_linking">연결하는 중…</string>
     <string name="pc_linked">연결했어요. PC 화면의 확인 숫자가 %1$s 인지 봐 주세요.</string>
-    <string name="pc_bad_qr">김치닷 PC 화면의 QR이 아니에요</string>
+    <string name="pc_bad_qr">JAI PC 화면의 QR이 아니에요</string>
     <string name="pc_need_camera">QR을 찍으려면 카메라 권한이 필요해요</string>
     <string name="pc_fail">연결하지 못했어요: %1$s</string>
     <string name="pc_err_key">PC 확인에 실패했어요. QR을 새로 만들어 다시 찍어 주세요.</string>
     <string name="pc_err_old">보낸 지 오래된 부탁이라 실행하지 않았어요. 다시 보내 주세요.</string>
-    <string name="pc_err_start">폰에서 바로 시작하지 못했어요. 폰의 김치닷 화면을 확인해 주세요.</string>
-    <string name="pc_err_run">부탁을 마치지 못했어요. 폰의 김치닷을 열어 확인해 주세요.</string>
-    <string name="pc_note">대화 내용은 이 폰과 PC에서만 풀려요. 폰에서 김치닷이 열려 있을 때 바로 실행돼요.</string>
+    <string name="pc_err_start">폰에서 바로 시작하지 못했어요. 폰의 JAI 화면을 확인해 주세요.</string>
+    <string name="pc_err_run">부탁을 마치지 못했어요. 폰의 JAI를 열어 확인해 주세요.</string>
+    <string name="pc_note">대화 내용은 이 폰과 PC에서만 풀려요. 폰에서 JAI가 열려 있을 때 바로 실행돼요.</string>
     <string name="pc_close">닫기</string>
     <string name="pc_link_block_title">링크로는 연결하지 않아요</string>
-    <string name="pc_link_block_msg">안전을 위해 PC 연결은 내 PC 화면의 QR을 김치닷으로 직접 찍을 때만 해요. 문자나 메신저로 받은 연결 주소라면 누르지 마세요.</string>
+    <string name="pc_link_block_msg">안전을 위해 PC 연결은 내 PC 화면의 QR을 JAI로 직접 찍을 때만 해요. 문자나 메신저로 받은 연결 주소라면 누르지 마세요.</string>
     <string name="pcc_switch">이 PC에서 전화·문자</string>
     <string name="pcc_on">켜짐</string>
     <string name="pcc_off">꺼짐</string>
@@ -35,7 +35,7 @@
     <string name="pcc_not_allowed">폰에서 이 PC의 전화·문자를 허용해 주세요(설정 → PC에서 쓰기).</string>
     <string name="pcc_bad_number">번호를 확인해 주세요.</string>
     <string name="pcc_empty">보낼 내용이 없어요.</string>
-    <string name="pcc_no_sms">이 폰에서는 김치닷이 문자를 보낼 수 없어요(문자 권한 확인).</string>
+    <string name="pcc_no_sms">이 폰에서는 JAI가 문자를 보낼 수 없어요(문자 권한 확인).</string>
     <string name="pcc_no_aitel">AI 전화가 연결돼 있지 않아요.</string>
     <string name="pcc_limit">PC에서 보낼 수 있는 한도를 넘었어요. 조금 뒤에 다시 해 주세요.</string>
     <string name="pcc_sent">보냈어요</string>
@@ -44,7 +44,7 @@
     <string name="pcc_fail">하지 못했어요</string>
     <string name="pcc_note_sms">%1$s 에서 문자 → %2$s</string>
     <string name="pcc_note_call">%1$s 에서 AI 전화 → %2$s</string>
-    <string name="pcc_no_call">이 폰에서는 김치닷이 전화를 바로 걸 수 없어요(전화 권한 확인).</string>
+    <string name="pcc_no_call">이 폰에서는 JAI가 전화를 바로 걸 수 없어요(전화 권한 확인).</string>
     <string name="pcc_called">폰이 전화를 걸고 있어요</string>
     <string name="pcc_note_dial">%1$s 에서 전화 → %2$s</string>
     <string name="pcc_req_title">%1$s 에서 전화·문자를 쓰려고 해요</string>

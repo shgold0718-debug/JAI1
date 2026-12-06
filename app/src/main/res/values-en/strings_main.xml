@@ -70,7 +70,7 @@
     <string name="m_unlock">Unlock %1$s</string>
     <string name="m_perm_title">%1$s access</string>
     <string name="m_perm_msg">Needed for this request. Stays on your phone.</string>
-    <string name="m_perm_sms_msg">Kimchi Dot will read, send and receive text messages (SMS). To handle your request, message text and sender numbers may be sent to the AI service you connected. They are not sent to or stored on Kimchi Dot servers. A text is sent only after you tap the confirmation card.</string>
+    <string name="m_perm_sms_msg">JAI will read, send and receive text messages (SMS). To handle your request, message text and sender numbers may be sent to the AI service you connected. They are not sent to or stored on JAI servers. A text is sent only after you tap the confirmation card.</string>
     <string name="m_perm_allow">Allow</string>
     <string name="m_perm_deny">Not now</string>
     <string name="m_perm_sms">💬 Read &amp; send texts</string>
@@ -210,7 +210,7 @@
     <string name="m_tab_chat">Chat</string>
     <string name="m_tab_dolist">Do it</string>
     <string name="m_tab_archive">Archive</string>
-    <string name="m_tab_my">My Kimchi Dot</string>
+    <string name="m_tab_my">My JAI</string>
     <string name="m_top_friends">Friends</string>
     <string name="m_dr_chat">Chat</string>
     <string name="m_ar_make">Make</string>
@@ -240,7 +240,7 @@
     <string name="m_my_feedback">Send feedback</string>
     <string name="m_my_terms">Terms and privacy</string>
     <string name="m_my_sources">Government information sources</string>
-    <string name="m_my_sources_note">Kimchi Dot is not a government agency and does not represent one</string>
+    <string name="m_my_sources_note">JAI is not a government agency and does not represent one</string>
     <string name="m_my_ver">Version %1$s</string>
     <string name="m_cd_mic">Speak</string>
     <string name="m_cd_send">Send</string>
@@ -351,11 +351,11 @@
     <string name="m_conn_skip">Skip · %1$s %2$d/%3$d</string>
     <string name="m_conn_all_done">Connected %1$d services.</string>
     <string name="m_conn_all_none">Your main services are already connected</string>
-    <string name="m_assist_title">Set Kimchi Dot as your assistant</string>
-    <string name="m_assist_msg">To read and send texts, set Kimchi Dot as the default digital assistant app on this phone, then ask again.</string>
+    <string name="m_assist_title">Set JAI as your assistant</string>
+    <string name="m_assist_msg">To read and send texts, set JAI as the default digital assistant app on this phone, then ask again.</string>
     <string name="m_assist_open">Open settings</string>
     <string name="m_status_sec">%1$ds</string>
-    <string name="m_perm_loc_msg">Used for weather, nearby search and directions. Your location may be sent to weather and map lookup services. It is not stored on Kimchi Dot servers.</string>
+    <string name="m_perm_loc_msg">Used for weather, nearby search and directions. Your location may be sent to weather and map lookup services. It is not stored on JAI servers.</string>
     <string name="ai_need_title">Connect an AI first</string>
     <string name="ai_need_text">Start right away with free EXAONE, or connect the AI you already use.</string>
     <string name="ai_need_free">Connect free EXAONE</string>

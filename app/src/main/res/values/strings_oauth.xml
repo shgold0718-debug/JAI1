@@ -2,10 +2,10 @@
 <resources>
     <string name="oauth_wait_ch">ChatGPT 로그인</string>
     <string name="oauth_wait_title">ChatGPT 로그인을 기다리는 중</string>
-    <string name="oauth_wait_text">브라우저에서 로그인을 마치면 김치닷으로 돌아와요</string>
+    <string name="oauth_wait_text">브라우저에서 로그인을 마치면 JAI로 돌아와요</string>
     <string name="oauth_err_net">인터넷에 연결하지 못했어요. 연결을 확인하고 다시 눌러 주세요</string>
     <string name="oauth_err_timeout">로그인을 10분 안에 마치지 못했어요. 연결을 다시 눌러 주세요</string>
     <string name="work_keep_ch">일하는 동안 유지</string>
-    <string name="work_keep_title">김치닷이 일하는 중</string>
+    <string name="work_keep_title">JAI가 일하는 중</string>
     <string name="work_keep_text">다른 앱을 써도 계속해요. 끝나면 알려 드려요</string>
 </resources>

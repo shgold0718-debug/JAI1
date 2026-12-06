@@ -140,7 +140,7 @@ class AiTelActivity : AppCompatActivity() {
             sp.edit().putString("aitel_test_to", num).apply(); v.isEnabled = false; v.alpha = 0.5f; outLine.text = "거는 중…"
             Thread {
                 val res = runCatching {
-                    val id = AiTel.call(this, num, "시험 통화다. \"안녕하세요, 김치닷 AI 전화 시험입니다. 잘 들리시면 네 라고 말씀해 주세요.\"라고 말하고, 대답을 들으면 \"확인됐습니다. 감사합니다.\"라고 한 뒤 끊는다. 다른 말은 하지 않는다.").optString("callId")
+                    val id = AiTel.call(this, num, "시험 통화다. \"안녕하세요, JAI AI 전화 시험입니다. 잘 들리시면 네 라고 말씀해 주세요.\"라고 말하고, 대답을 들으면 \"확인됐습니다. 감사합니다.\"라고 한 뒤 끊는다. 다른 말은 하지 않는다.").optString("callId")
                     if (id.isEmpty()) error("통화 번호를 받지 못했어요")
                     var st = "queued"; var sec = 0; var cause = ""
                     for (k in 0 until 30) {   // 최대 2분 30초 지켜봄
@@ -182,7 +182,7 @@ class AiTelActivity : AppCompatActivity() {
         }, lp(0, WRAP, 1f))
         b.addView(row, gap(8)); b.addView(inLine, gap(8))
         // ③ 대신 받기 시험
-        step(t, "3", "대신 받기 시험", "김치닷에게 \"응답 모드 켜 줘\"라고 한 다음, 다른 전화로 내 휴대폰 번호에 걸어 보세요. AI가 받으면 성공이에요. 끝나면 위 '받았는지 확인'을 눌러요.")
+        step(t, "3", "대신 받기 시험", "JAI에게 \"응답 모드 켜 줘\"라고 한 다음, 다른 전화로 내 휴대폰 번호에 걸어 보세요. AI가 받으면 성공이에요. 끝나면 위 '받았는지 확인'을 눌러요.")
         return t
     }
 
@@ -220,7 +220,7 @@ class AiTelActivity : AppCompatActivity() {
         val link = card(); title(link, "연결하기")
         step(link, "1", "한국AI통신에 가입해요", "본인 확인을 하고 070 번호를 받아요. 통화료는 한국AI통신에 직접 내요.")
             .addView(pill("가입하고 자동으로 연결하기", c(R.color.brand), 0xFFFFFFFF.toInt()) { startActivity(Intent(this, AiTelLinkActivity::class.java)) }, lp(MATCH, WRAP).apply { topMargin = dp(8) })
-        step(link, "2", "콘솔에서 에이전트를 만들고 API 키 화면을 열어요", "키와 계정 ID 가 화면에 보이면 김치닷이 읽어서 저장하고, 내 070 번호와 에이전트도 자동으로 채워요. 가입·본인 확인·결제는 직접 해 주세요.")
+        step(link, "2", "콘솔에서 에이전트를 만들고 API 키 화면을 열어요", "키와 계정 ID 가 화면에 보이면 JAI가 읽어서 저장하고, 내 070 번호와 에이전트도 자동으로 채워요. 가입·본인 확인·결제는 직접 해 주세요.")
         val s3 = step(link, "3", "자동으로 안 되면 직접 붙여 넣어요", "키와 계정 ID 는 이 폰 금고에만 저장돼요. 저장한 뒤에는 다시 보여 주지 않아요.")
         val saved = AiTel.apiKey(this)
         val key = field(if (saved.isNotEmpty()) "API 키 저장됨 (…${saved.takeLast(4)}) · 바꿀 때만 입력" else "API 키", "", secret = true); s3.addView(key, gap())
@@ -240,7 +240,7 @@ class AiTelActivity : AppCompatActivity() {
                     runOnUiThread { if (from.text.isBlank() && nums.isNotEmpty()) from.setText(nums[0]); if (agent.text.isBlank() && ags.isNotEmpty()) agent.setText(ags[0].first); save() }
                     Thread.sleep(300)
                     // 에이전트가 하나도 없으면 기본 에이전트를 만들어 둔다(통화할 때만 요금)
-                    val made = if (ags.isEmpty()) runCatching { AiTel.createAgent(this, "김치닷") }.getOrDefault("") else ""
+                    val made = if (ags.isEmpty()) runCatching { AiTel.createAgent(this, "JAI") }.getOrDefault("") else ""
                     "연결됐어요 · 번호 ${nums.size}개, 에이전트 ${if (made.isNotEmpty()) "새로 만듦" else "${ags.size}개"}" + if (nums.isEmpty()) " · 아래에서 070 번호를 받아 주세요" else ""
                 }.getOrElse { "연결 실패: ${it.message.orEmpty()}" }
                 runOnUiThread { Toast.makeText(this, msg, Toast.LENGTH_LONG).show(); if (!isFinishing) draw() }
@@ -254,7 +254,7 @@ class AiTelActivity : AppCompatActivity() {
 
         // 3) 기록과 비용
         val keep = card(); title(keep, "기록과 비용")
-        keep.addView(note("· 통화는 폰에서 한국AI통신으로 바로 가요. 김치닷 서버를 거치지 않아요.\n· 통화 녹음과 받아쓰기는 내 한국AI통신 계정에 남아요.\n· AI가 받거나 건 전화의 요약은 김치닷 대화에 카드로 올라와요."))
+        keep.addView(note("· 통화는 폰에서 한국AI통신으로 바로 가요. JAI 서버를 거치지 않아요.\n· 통화 녹음과 받아쓰기는 내 한국AI통신 계정에 남아요.\n· AI가 받거나 건 전화의 요약은 JAI 대화에 카드로 올라와요."))
         box.addView(keep, gap(12))
 
         // 4) 받는 방법
@@ -268,8 +268,8 @@ class AiTelActivity : AppCompatActivity() {
         if (AiTel.fromNumber(this).isEmpty()) ans.addView(note("먼저 위에서 연결을 끝내면 켤 수 있어요."))
         else {
             // 응답 모드는 AI 에게 말로 맡긴다(직접 누르는 단계 없음): 대화에서 answer_mode 도구가 통신사에 맞는 번호를 전화 앱에 채운다
-            ans.addView(note("내가 못 받는 전화를 AI가 받게 해요. 켜고 끄는 건 김치닷에게 말하면 돼요."))
-            step(ans, "1", "\"응답 모드 켜 줘\"라고 말해요", "김치닷이 통신사에 맞는 번호를 전화 앱에 채워 줘요. 통화 버튼만 누르면 켜져요.")
+            ans.addView(note("내가 못 받는 전화를 AI가 받게 해요. 켜고 끄는 건 JAI에게 말하면 돼요."))
+            step(ans, "1", "\"응답 모드 켜 줘\"라고 말해요", "JAI가 통신사에 맞는 번호를 전화 앱에 채워 줘요. 통화 버튼만 누르면 켜져요.")
             step(ans, "2", "끌 때는 \"응답 모드 꺼 줘\"", "켜 둔 동안에는 모든 전화가 AI에게 가요.")
             val b = Ui.hbox(this)
             fun ask(t: String) { startActivity(Trusted.main(this).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(DoListActivity.EXTRA_ASK, t)); finish() }

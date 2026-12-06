@@ -2,7 +2,7 @@
 <!-- PC 웹 화면(gimchi.app/pc) 연결 -->
 <resources>
     <string name="pc_title">Use on PC</string>
-    <string name="pc_lead">Open gimchi.app/pc in your PC browser and scan the QR on the screen. Kimchi Dot on this phone does what you ask from the PC.</string>
+    <string name="pc_lead">Open gimchi.app/pc in your PC browser and scan the QR on the screen. JAI on this phone does what you ask from the PC.</string>
     <string name="pc_scan">Scan QR</string>
     <string name="pc_scan_hint">Center the QR from your PC screen</string>
     <string name="pc_none">No PC connected</string>
@@ -11,22 +11,22 @@
     <string name="pc_unlink">Disconnect</string>
     <string name="pc_unlink_ask">Disconnect %1$s?</string>
     <string name="pc_confirm_title">Connect this PC?</string>
-    <string name="pc_confirm_msg">Once connected, Kimchi Dot on this phone carries out requests sent from that PC. Connect only if this is the QR on the PC screen you are looking at now.\n\nTexts, calls and payments cannot be sent from the PC. They go out only when you tap on this phone.</string>
+    <string name="pc_confirm_msg">Once connected, JAI on this phone carries out requests sent from that PC. Connect only if this is the QR on the PC screen you are looking at now.\n\nTexts, calls and payments cannot be sent from the PC. They go out only when you tap on this phone.</string>
     <string name="pc_connect">Connect</string>
     <string name="pc_cancel">Cancel</string>
     <string name="pc_linking">Connecting…</string>
     <string name="pc_linked">Connected. Check that the code on your PC screen is %1$s.</string>
-    <string name="pc_bad_qr">This is not a Kimchi Dot PC QR</string>
+    <string name="pc_bad_qr">This is not a JAI PC QR</string>
     <string name="pc_need_camera">Camera permission is needed to scan the QR</string>
     <string name="pc_fail">Could not connect: %1$s</string>
     <string name="pc_err_key">Could not verify the PC. Make a new QR and scan again.</string>
     <string name="pc_err_old">This request was sent too long ago, so it was not run. Please send it again.</string>
-    <string name="pc_err_start">Could not start right away on the phone. Check the Kimchi Dot screen on your phone.</string>
-    <string name="pc_err_run">Could not finish the request. Open Kimchi Dot on your phone to check.</string>
-    <string name="pc_note">Messages are readable only on this phone and your PC. Requests run right away while Kimchi Dot is open on the phone.</string>
+    <string name="pc_err_start">Could not start right away on the phone. Check the JAI screen on your phone.</string>
+    <string name="pc_err_run">Could not finish the request. Open JAI on your phone to check.</string>
+    <string name="pc_note">Messages are readable only on this phone and your PC. Requests run right away while JAI is open on the phone.</string>
     <string name="pc_close">Close</string>
     <string name="pc_link_block_title">Links cannot connect a PC</string>
-    <string name="pc_link_block_msg">For your safety, a PC is connected only when you scan the QR on your own PC screen with Kimchi Dot. If you received this link by text or messenger, do not use it.</string>
+    <string name="pc_link_block_msg">For your safety, a PC is connected only when you scan the QR on your own PC screen with JAI. If you received this link by text or messenger, do not use it.</string>
     <string name="pcc_switch">Calls &amp; texts from this PC</string>
     <string name="pcc_on">On</string>
     <string name="pcc_off">Off</string>
@@ -35,7 +35,7 @@
     <string name="pcc_not_allowed">Allow calls &amp; texts for this PC on your phone (Settings → Use on PC).</string>
     <string name="pcc_bad_number">Please check the number.</string>
     <string name="pcc_empty">There is nothing to send.</string>
-    <string name="pcc_no_sms">Kimchi Dot cannot send texts on this phone (check the SMS permission).</string>
+    <string name="pcc_no_sms">JAI cannot send texts on this phone (check the SMS permission).</string>
     <string name="pcc_no_aitel">AI calling is not set up.</string>
     <string name="pcc_limit">The limit for sending from a PC was reached. Please try again later.</string>
     <string name="pcc_sent">Sent</string>
@@ -44,7 +44,7 @@
     <string name="pcc_fail">Could not do it</string>
     <string name="pcc_note_sms">Text from %1$s → %2$s</string>
     <string name="pcc_note_call">AI call from %1$s → %2$s</string>
-    <string name="pcc_no_call">Kimchi Dot cannot place calls on this phone (check the phone permission).</string>
+    <string name="pcc_no_call">JAI cannot place calls on this phone (check the phone permission).</string>
     <string name="pcc_called">Your phone is placing the call</string>
     <string name="pcc_note_dial">Call from %1$s → %2$s</string>
     <string name="pcc_req_title">%1$s wants to use calls &amp; texts</string>

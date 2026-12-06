@@ -14,12 +14,12 @@ import com.kekestudio.kimchi.Ui.lp
 import com.kekestudio.kimchi.Ui.round
 
 /** 아래 떠 있는 주 메뉴: 대화 · 해줘 · 브라우저 · 예약 모드 · 메뉴. 어느 화면에서든 같은 모양.
- *  회의록·한국 생활(외국인)·보관함·나의 김치닷처럼 나머지는 메뉴 화면(MenuActivity)에 묶는다(2026-11-20 사용자 "메뉴가 많으니깐 잘 정리해줘").
+ *  회의록·한국 생활(외국인)·보관함·나의 JAI처럼 나머지는 메뉴 화면(MenuActivity)에 묶는다(2026-11-20 사용자 "메뉴가 많으니깐 잘 정리해줘").
  *  브라우저는 화면이 아니라 대화 화면의 브라우저 칸을 여닫는 버튼이다(2026-11-14 사용자 지시: 브라우저 버튼을 맨 밑 주 메뉴로) */
 object Tabs {
     /** 예약 모드 화면일 때 sel 로 넘기는 값(예약 모드 단추는 브라우저처럼 따로 끼워 넣는 단추라 번호가 없다) */
     const val BOOKING = 9
-    /** 메뉴 화면과 그 안의 화면(보관함·나의 김치닷·한국 생활)이 sel 로 넘기는 값 */
+    /** 메뉴 화면과 그 안의 화면(보관함·나의 JAI·한국 생활)이 sel 로 넘기는 값 */
     const val MENU = 2
     private val ITEMS = listOf(
         Triple(R.drawable.ic5_chat_circle to R.drawable.ic5_chat_circle_fill, R.string.m_tab_chat, MainActivity::class.java),

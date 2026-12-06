@@ -21,7 +21,7 @@ class ProposeActionTool : AgentTool {
                 JSONObject()
                     .put("type", JSONObject().put("type", "string")
                         .put("enum", JSONArray(listOf("sms", "sms_later", "messenger_reply", "calendar", "reminder", "map", "web", "ktx", "email", "link", "route", "sms_chat", "ai_call"))))
-                    .put("asAssistant", JSONObject().put("type","boolean").put("description","김치닷 AI가 자기 이름으로 상대와 문자 대화를 맡으면 true. 첫 문자는 김치닷으로 소개한다."))
+                    .put("asAssistant", JSONObject().put("type","boolean").put("description","JAI AI가 자기 이름으로 상대와 문자 대화를 맡으면 true. 첫 문자는 JAI로 소개한다."))
                     .put("goal", s("sms_chat·ai_call 목표(예: 토요일 2시 커트 예약 잡기)"))
                     .put("from", s("출발지")).put("to", s("받는 사람·도착지·메신저 대화 이름")).put("app", s("메신저 앱 이름(슬랙|디스코드|왓츠앱|카톡)"))
                     .put("url", s("link 주소"))

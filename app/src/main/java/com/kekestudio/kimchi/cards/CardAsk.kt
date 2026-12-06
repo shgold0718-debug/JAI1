@@ -4,7 +4,7 @@ import org.json.JSONObject
 
 /**
  * 카드의 "열기·자세히·보기" 단추가 브라우저를 여는 대신 대화로 보내는 부탁 문장.
- * 김치닷이 그 주소를 뒤에서 읽고 답을 카드로 준다(2026-11-20 사용자 "그냥 브라우저를 연결하잖아" → 카드 전체에 적용).
+ * JAI가 그 주소를 뒤에서 읽고 답을 카드로 준다(2026-11-20 사용자 "그냥 브라우저를 연결하잖아" → 카드 전체에 적용).
  */
 object CardAsk {
     private fun name(p: JSONObject) = listOf("title", "name", "item", "product").map { p.optString(it).trim() }.firstOrNull { it.isNotEmpty() }.orEmpty().take(60)
