@@ -1,0 +1,67 @@
+name: JAI debug APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle 캐시
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: 디버그 APK 빌드
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: APK 확인 · 이름 바꾸기
+        run: |
+          ls -l app/build/outputs/apk/debug/
+          cp app/build/outputs/apk/debug/app-debug.apk JAI-debug.apk
+          du -h JAI-debug.apk
+
+      - name: APK 올리기(artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: JAI-debug-apk
+          path: JAI-debug.apk
+          if-no-files-found: error
+
+      - name: Release 에 올리기(폰에서 바로 내려받기)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: jai-debug-${{ github.run_number }}
+          name: JAI 디버그 APK #${{ github.run_number }}
+          body: |
+            JAI(장씨) 안드로이드 앱 디버그 빌드입니다.
+            커밋: ${{ github.sha }}
+
+            폰에서 아래 `JAI-debug.apk`를 내려받아 열면 설치됩니다.
+          files: JAI-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
