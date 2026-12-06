@@ -7,6 +7,10 @@
 >
 > 빌드: `main` 에 푸시하면 GitHub Actions(`.github/workflows/build-apk.yml`)가 디버그 APK를 만들어
 > Release 에 `JAI-debug.apk` 로 올립니다.
+> **자동 업데이트**: 앱은 `설정 → 자동 업데이트`에 적힌 GitHub 저장소의 Releases 에서 `meta.json` 을 읽어 새 `JAI-debug.apk` 를 받아요.
+> 저장소가 비공개면 같은 화면에 내용 읽기 토큰(Contents: Read)을 넣어야 합니다(토큰은 폰 금고에만 저장).
+> **서명 키**: `tools/jai-signing.keystore`(비밀번호 `jaijai0718`, alias `jai`) — 빌드마다 같은 키라 폰에서 업데이트가 덮어 설치됩니다.
+
 
 # 김치닷 (Kimchi Dot)
 
