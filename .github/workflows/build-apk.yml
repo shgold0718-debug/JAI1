@@ -23,6 +23,8 @@ jobs:
 
       - name: Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
 
       - name: Gradle 캐시
         uses: actions/cache@v4
@@ -34,34 +36,53 @@ jobs:
           restore-keys: |
             gradle-${{ runner.os }}-
 
+      - name: 버전 정하기
+        id: ver
+        run: |
+          echo "code=$((1000 + ${GITHUB_RUN_NUMBER}))" >> "$GITHUB_OUTPUT"
+          echo "name=0.3.40j-${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+
       - name: 디버그 APK 빌드
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug --no-daemon --stacktrace \
+            -Pjai.versionCode=${{ steps.ver.outputs.code }} \
+            -Pjai.versionName=${{ steps.ver.outputs.name }}
 
-      - name: APK 확인 · 이름 바꾸기
+      - name: APK 확인 · meta.json 만들기
         run: |
           ls -l app/build/outputs/apk/debug/
           cp app/build/outputs/apk/debug/app-debug.apk JAI-debug.apk
+          SIZE=$(stat -c%s JAI-debug.apk)
+          SHA=$(sha256sum JAI-debug.apk | cut -d' ' -f1)
+          TAG="jai-debug-${{ github.run_number }}"
+          printf '{"code": %s, "version": "%s", "size": %s, "sha256": "%s", "apk": "https://github.com/%s/releases/download/%s/JAI-debug.apk"}\n' \
+            "${{ steps.ver.outputs.code }}" "${{ steps.ver.outputs.name }}" "$SIZE" "$SHA" "${{ github.repository }}" "$TAG" > meta.json
+          cat meta.json
           du -h JAI-debug.apk
 
-      - name: APK 올리기(artifact)
+      - name: APK · meta.json 올리기(artifact)
         uses: actions/upload-artifact@v4
         with:
           name: JAI-debug-apk
-          path: JAI-debug.apk
+          path: |
+            JAI-debug.apk
+            meta.json
           if-no-files-found: error
 
-      - name: Release 에 올리기(폰에서 바로 내려받기)
+      - name: Release 에 올리기(폰에서 바로 내려받기 · 자동 업데이트가 읽는 곳)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: jai-debug-${{ github.run_number }}
-          name: JAI 디버그 APK #${{ github.run_number }}
+          name: "JAI 디버그 APK (#${{ github.run_number }})"
           body: |
             JAI(장씨) 안드로이드 앱 디버그 빌드입니다.
+            버전: ${{ steps.ver.outputs.name }} (versionCode ${{ steps.ver.outputs.code }})
             커밋: ${{ github.sha }}
 
             폰에서 아래 `JAI-debug.apk`를 내려받아 열면 설치됩니다.
-          files: JAI-debug.apk
+          files: |
+            JAI-debug.apk
+            meta.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
